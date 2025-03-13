@@ -1,0 +1,9 @@
+<a href="/post/<%= id %>" class="post-card card shadow btn btn-outline-primary p-0 text-start text-decoration-none bg-body-tertiary mb-3 mx-auto">
+    <div class="d-flex" style="height: 100%">
+        <img src="<%= iconPath %>" class="rounded-start post-card-img">
+        <div class="card-body my-auto ms-2">
+            <h5 class="card-title"><%= title %></h5>
+            <p class="card-text">Author: <%= username ?? "unknown" %></p>
+        </div>
+    </div>
+</a>

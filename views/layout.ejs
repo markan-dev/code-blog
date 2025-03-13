@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
+        <link rel="stylesheet" type="text/css" href="/css/style.css">
+        <link rel="icon" href="/img/logo.png">
+        <title>CodeBlog - <%- defineContent("title") %></title>
+    </head>
+    <body data-bs-theme="dark" class="d-flex flex-column min-vh-100">
+        <header class="sticky-top shadow">
+            <%- include("partials/navbar") %>
+        </header>
+        <main class="flex-fill container position-relative mb-5">
+            <div data-fade="out" class="content-mask z-1 inset-0 bg-dark position-absolute pe-none" id="content-mask"></div>
+            <h1 class="text-center my-4"><%- defineContent("title") %></h1>
+            <%- body %>
+        </main>
+        <footer class="text-center">
+            <%- include("partials/footer") %>
+        </footer>
+        <script src="/js/bootstrap.min.js"></script>
+    </body>
+</html>

@@ -1,0 +1,5 @@
+<% links.forEach((link) => { %>
+    <li class="nav-item text-center">
+        <a class="nav-link<%= link.href === path ? " active" : "" %>" href="<%= link.href %>"><%= link.text %></a>
+    </li>
+<% }) %>

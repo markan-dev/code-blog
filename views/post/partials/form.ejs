@@ -1,0 +1,36 @@
+<form class="mb-3 p-0" id="form" novalidate action="<%= action %>" method="POST" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-12 col-md-6 col-lg-8 mb-3">
+            <label class="form-label" for="title">Title</label>
+            <input class="form-control bg-dark-subtle" required name="title" id="title" value="<%= typeof title !== "undefined" ? title : ""%>">
+            <div class="invalid-feedback">
+                Please provide a title.
+            </div>
+        </div>
+        <div class="col mb-3">
+            <label class="form-label" for="icon">Icon</label>
+            <input class="form-control bg-dark-subtle" required type="file" name="icon" id="icon">
+            <div class="invalid-feedback">
+                Please provide a valid icon.
+            </div>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="text">Content</label>
+        <textarea rows="16" class="form-control bg-dark-subtle" required name="content" id="content"><%= typeof content !== "undefined" ? content : ""%></textarea>
+        <div class="invalid-feedback">
+            Please provide a content.
+        </div>
+    </div>
+    <button class="btn btn-primary me-1 px-3" type="submit"><%= submitBtnValue %></button>
+    <button type="button" class="btn btn-danger px-3" data-bs-toggle="modal" data-bs-target="#quit-confirmation">
+        Quit
+    </button>
+</form>
+<%- include("../../partials/modal", {
+    id: "quit-confirmation",
+    title: "Quit confirmation",
+    body: "Are you sure you want to quit?",
+    cancelBtnValue: "Cancel",
+    confirmBtnValue: "Quit",
+})%>

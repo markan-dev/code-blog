@@ -1,0 +1,41 @@
+<%- contentFor("title") %>
+<%= title %>
+<%- contentFor("body") %>
+<style>
+    :root {
+        --item-width: 95%;
+        --item-height: 6rem;
+    }
+
+    .search-bar {
+        width: var(--item-width);
+    }
+
+    .post-card {
+        width: var(--item-width);
+        height: var(--item-height);
+    }
+
+    .post-card-img {
+        max-height: 100%;
+        max-width: var(--item-height);
+    }
+
+    @media (min-width: 992px) {
+        :root {
+            --item-width: 50rem;
+            --item-height: 8rem;
+        }
+    }
+</style>
+<input name="q" class="search-bar form-control bg-dark-subtle mb-5 mx-auto" type="search" placeholder="Search" aria-label="Search">
+<% posts.forEach((post) => { %>
+    <%- include("./partials/card", post) %>
+<% }) %>
+<% if(posts.length === 0) { %>
+    <div class="text-center alert alert-info">You haven't created any posts yet. Start sharing your thoughts and ideas by <a href="/post/create">creating a new post</a>.</div>
+<% } else if(typeof renderAddForm !== "undefined" ? renderAddForm : false) { %>
+    <div class="text-center">
+        <a href="/post/create" class="btn btn-primary my-4">Create new post</a>
+    </div>
+<% } %>

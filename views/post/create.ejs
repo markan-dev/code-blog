@@ -1,0 +1,25 @@
+<%- contentFor("title") %>
+Create post
+<%- contentFor("body") %>
+<%- include("./partials/form", {
+    action: "/post/create",
+    submitBtnValue: "Create",
+}) %>
+<script type="module">
+import { onSubmit, createAlert, displayErrorAlert } from "/js/utils.js"
+
+document
+    .getElementById("modal-confirm-btn")
+    .addEventListener("click", () => (window.location.href = "/post"));
+
+const form = document.getElementById("form");
+
+onSubmit(form, (res) => {
+    if (res.status === 201)
+        res.json().then(({ id }) => {
+            createAlert("Post created", "success", form);
+            window.location.href = `/post/${id}`;
+        });
+    else displayErrorAlert(res, form);
+});
+</script>

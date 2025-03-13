@@ -1,0 +1,7 @@
+<%- contentFor("title") %>
+Editing post <%= title %>
+<%- contentFor("body") %>
+<%- include("./partials/form", {
+    action: `/post/${id}?_method=PUT`,
+    submitBtnValue: "Save",
+}) %>
