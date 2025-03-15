@@ -6,20 +6,26 @@
         <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
         <link rel="stylesheet" type="text/css" href="/css/style.css">
         <link rel="icon" href="/img/logo.png">
-        <title>CodeBlog - <%- defineContent("title") %></title>
+        <title>CodeBlog - <%= title %></title>
     </head>
     <body data-bs-theme="dark" class="d-flex flex-column min-vh-100">
+        <% if(typeof disableNavbar === "undefined") { %>
         <header class="sticky-top shadow">
             <%- include("partials/navbar") %>
         </header>
-        <main class="flex-fill container position-relative mb-5">
-            <div data-fade="out" class="content-mask z-1 inset-0 bg-dark position-absolute pe-none" id="content-mask"></div>
-            <h1 class="text-center my-4"><%- defineContent("title") %></h1>
+        <% } %>
+        <main class="<%= typeof centerContent !== "undefined" ? "align-content-center " : "" %>flex-fill container position-relative mb-5">
+            <div data-fade="out" class="content-mask z-1 inset-0 bg-dark position-absolute pe-none px-5" id="content-mask"></div>
+            <% if(typeof disableDefaultTitle === "undefined") { %>
+                <h1 class="text-center py-4"><%- defineContent("title")%></h1>
+            <% } %>
             <%- body %>
+            <div id="alert-container"></div>
         </main>
         <footer class="text-center">
             <%- include("partials/footer") %>
         </footer>
         <script src="/js/bootstrap.min.js"></script>
+        <script src="/js/main.js" type="module"></script>
     </body>
 </html>

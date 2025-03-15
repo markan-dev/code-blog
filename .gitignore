@@ -1,2 +1,8 @@
+.env
+server.key
+server.cert
 node_modules
+public/uploads
+db.json
+session.json
 todo.md

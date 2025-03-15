@@ -1,5 +1,16 @@
-unauthorized = 401
+# Form + link + Register
 
-# Login
+# Privileges
+# isAuthenticated + unauthorized = 401
+
+# {}
+
+# Change Password
+
+# Delete Account
 
 # Comments
+
+# Search
+
+# Adding photos

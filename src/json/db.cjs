@@ -5,13 +5,12 @@ class jsonDB {
     #sync;
 
     constructor(dbPath) {
-        fs.readFile(dbPath, (err, data) => {
-            if (err) console.error(err);
-            this.#db = JSON.parse(data);
-        });
+        this.#db = JSON.parse(fs.readFileSync(dbPath));
         this.#sync = () => {
             fs.writeFile(dbPath, JSON.stringify(this.#db, null, 4), (err) => {
-                if (err) console.error(err);
+                if (err) {
+                    console.error(err);
+                }
             });
         };
     }
@@ -202,6 +201,4 @@ class UpdateSet {
     }
 }
 
-module.exports = {
-    jsonDB,
-};
+module.exports = jsonDB;

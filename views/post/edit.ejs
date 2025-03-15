@@ -5,3 +5,18 @@ Editing post <%= title %>
     action: `/post/${id}?_method=PUT`,
     submitBtnValue: "Save",
 }) %>
+<script type="module">
+import { onSubmit, createAlert, displayErrorAlert } from "/js/utils.js"
+
+document
+    .getElementById("modal-confirm-btn")
+    .addEventListener("click", () => (window.location.href = "/post/<%= id %>"));
+
+onSubmit(document.getElementById("form"), (res) => {
+    if (res.status === 204) {
+        createAlert("Post saved", "success");
+    } else {
+        displayErrorAlert(res);
+    }
+});
+</script>

@@ -1,0 +1,18 @@
+<% if (typeof isPostError !== "undefined") { %>
+<%- contentFor("title") %>
+<%= message %>
+<%- contentFor("body") %>
+<div class="text-center mt-5">
+    <a class="btn btn-primary me-1 px-3" href="/post/explore">See other posts</a>
+    <a class="btn btn-primary px-3" href="/post/create">Create post</a>
+</div>
+<% } else { %>
+<%- contentFor("title") %>
+Error
+<%- contentFor("body") %>
+<script type="module">
+    import { createAlert } from "/js/utils.js"
+
+    createAlert(`Error <%= statusCode %>: "<%= message %>"`, "danger", true);
+</script>
+<% }%>

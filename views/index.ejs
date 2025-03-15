@@ -1,3 +1,11 @@
 <%- contentFor("title") %>
-Home
+Welcome
 <%- contentFor("body") %>
+<div class="text-center">
+    <%- include("partials/logo", { size: "5rem" }) %>
+    <h1 class="mt-4">Welcome to CodeBlog</h1>
+    <h4 class="mt-4 mb-3">
+        Your ultimate guide to the best code editors out there.
+    </h4>
+    <a href="/post/explore" class="btn btn-primary btn-lg px-3 mt-4">Start Exploring</a>
+</div>

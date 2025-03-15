@@ -3,7 +3,10 @@ const express = require("express");
 const router = express.Router();
 
 router.get("/", (_req, res) => {
-    res.status(200).render("index");
+    res.render("index", {
+        disableDefaultTitle: true,
+        centerContent: true,
+    });
 });
 
 module.exports = router;

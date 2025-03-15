@@ -12,14 +12,14 @@ document
     .getElementById("modal-confirm-btn")
     .addEventListener("click", () => (window.location.href = "/post"));
 
-const form = document.getElementById("form");
-
-onSubmit(form, (res) => {
-    if (res.status === 201)
+onSubmit(document.getElementById("form"), (res) => {
+    if (res.status === 201) {
         res.json().then(({ id }) => {
-            createAlert("Post created", "success", form);
+            createAlert("Post created", "success");
             window.location.href = `/post/${id}`;
         });
-    else displayErrorAlert(res, form);
+    } else {
+        displayErrorAlert(res);
+    }
 });
 </script>

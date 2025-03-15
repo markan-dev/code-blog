@@ -1,11 +1,11 @@
 <%- contentFor("title") %>
 <%= title %>
 <%- contentFor("body") %>
-<article id="post" class="p-0 mb-5">
+<article class="p-0 mb-5">
     <img src="<%= iconPath %>">
     <p><%= content %></p>
     <h4>Author: <%= username ?? "unknown" %></h4>
-    <a class="btn btn-secondary px-3" href="/post">Back</a>
+    <a class="btn btn-secondary px-3" href="<%= session?.postListPath ?? "post/explore" %>">Back</a>
     <a class="btn btn-primary mx-1 px-3" href="/post/edit/<%= id %>">Edit</a>
     <button type="button" class="btn btn-danger px-3" data-bs-toggle="modal" data-bs-target="#delete-confirmation">
         Delete
@@ -18,11 +18,8 @@
     cancelBtnValue: "Cancel",
     confirmBtnValue: "Delete",
 })%>
-<form id="form" class="d-none" style="all: unset" action="" method="POST"></form>
 <script type="module">
-import { createAlert } from "/js/utils.js"
-
-const post = document.getElementById("post")
+import { createAlert, displayErrorAlert } from "/js/utils.js"
 
 document.getElementById("modal-confirm-btn").addEventListener("click", () => {
     fetch("/post/<%= id %>?_method=DELETE", { method: "post" })
@@ -32,10 +29,10 @@ document.getElementById("modal-confirm-btn").addEventListener("click", () => {
 
 function onDelete(res) {
     if (res.status === 204) {
-        createAlert("Post deleted", "success", post);
+        createAlert("Post deleted", "success");
         window.location.href = "/post";
-    } else {
-        displayErrorAlert(res, form);
+        return;
     }
+    displayErrorAlert(res);
 };
 </script>

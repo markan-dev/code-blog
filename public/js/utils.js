@@ -1,31 +1,25 @@
 export { onSubmit, createAlert, displayErrorAlert };
 
-const errorMessagePrefixes = {
-    404: "404 Not found",
-    400: "400 Bad Request",
-    500: "500 Internal Server Error",
-};
-const defaultMessage = "An unexpected error occurred.";
+const alertContainer = document.getElementById("alert-container");
 
-function createAlert(message, colorVariant, container) {
+function createAlert(innerHTML, colorVariant, persistent) {
     const node = document.createElement("div");
-    node.classList.add(
-        "alert",
-        "d-flex",
-        "align-items-center",
-        `alert-${colorVariant}`,
-    );
-    node.setAttribute("data-fade", "out");
-    node.textContent = message;
-    node.addEventListener("animationend", node.remove);
-    container.insertAdjacentElement("afterend", node);
+    node.classList.add("alert", "text-center", `alert-${colorVariant}`);
+    node.innerHTML = innerHTML;
+    if (!persistent) {
+        node.setAttribute("data-fade", "out");
+        node.addEventListener("animationend", node.remove);
+    }
+    alertContainer.insertAdjacentElement("afterbegin", node);
 }
 
 function onSubmit(form, callback) {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         form.classList.add("was-validated");
-        if (!form.checkValidity()) return;
+        if (!form.checkValidity()) {
+            return;
+        }
         fetch(form.action, {
             method: form.method,
             body: new FormData(form),
@@ -35,16 +29,10 @@ function onSubmit(form, callback) {
     });
 }
 
-function displayErrorAlert(res, alertContainer) {
-    const messagePrefix = errorMessagePrefixes[res.status];
-    if (messagePrefix) {
-        return res.json().then(({ message }) => {
-            createAlert(
-                `${messagePrefix}: ${message}`,
-                "danger",
-                alertContainer,
-            );
-        });
-    }
-    return createAlert(defaultMessage, "danger", alertContainer);
+function displayErrorAlert(res) {
+    res.json()
+        .then(({ message }) => {
+            createAlert(`Error ${res.status}: "${message}"`, "danger");
+        })
+        .catch(console.error);
 }
