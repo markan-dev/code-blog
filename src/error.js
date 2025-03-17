@@ -1,4 +1,4 @@
-const { sendResponse } = require("./utils.cjs");
+import { sendResponse } from "./utils.js";
 
 class HttpError extends Error {
     constructor(statusCode, message, isPostError) {
@@ -8,16 +8,6 @@ class HttpError extends Error {
         this.name = this.constructor.name;
         Error.captureStackTrace(this, this.constructor);
     }
-}
-
-function errorResponder(render) {
-    return (err, _req, res, next) => {
-        if (err) {
-            handleError(err, res, render);
-        } else {
-            next();
-        }
-    };
 }
 
 function handleError(err, res, render) {
@@ -43,7 +33,4 @@ function sendHttpError(res, err, render) {
     }
 }
 
-module.exports = {
-    HttpError,
-    errorResponder,
-};
+export { HttpError, handleError };

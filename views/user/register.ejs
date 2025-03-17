@@ -1,3 +1,58 @@
 <%- contentFor("title") %>
 Register
 <%- contentFor("body") %>
+<%- include("./partials/form", {
+    title: "Register to CodeBlog",
+    action: api.post.register,
+    fields: [
+        {
+            label: "Username",
+            name: "username",
+            type: "text",
+            invalidFeedback: "Please provide a username."
+        }, {
+            label: "Password",
+            name: "password",
+            type: "password",
+            invalidFeedback: "Please provide a password."
+        }, {
+            label: "Repeat Password",
+            name: "repeat-password",
+            type: "password",
+            invalidFeedback: "Please repeat the password."
+        }
+    ],
+    submitBtnValue: "Register",
+    link: {
+        prefix: "Already have an account?",
+        href: api.get.logIn,
+        value: "Login here"
+    }
+}) %>
+<script type="module">
+import { onSubmit, createAlert, displayErrorAlert, toggleClass } from "/js/utils.js";
+
+const form = document.getElementById("form");
+const inputFields = Array.from(document.getElementsByTagName("input"));
+const invalidFeedbacks = Array.from(
+    document.getElementsByClassName("invalid-feedback"),
+);
+
+function toggleServerErrorIndicators(isVisible) {
+    toggleClass(inputFields, "is-invalid", isVisible);
+    toggleClass(invalidFeedbacks, "d-none", isVisible);
+};
+
+form.addEventListener("submit", () => toggleServerErrorIndicators(false));
+
+onSubmit(form, (res) => {
+    if (res.status === 200) {
+        createAlert("Registered", "success");
+        // window.location.href = "<%= api.get.logIn %>";
+    } else {
+        form.classList.remove("was-validated");
+        toggleServerErrorIndicators(true);
+        displayErrorAlert(res);
+    }
+});
+</script>

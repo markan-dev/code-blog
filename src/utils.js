@@ -13,19 +13,19 @@ function addPathInfo(req, res, next) {
 }
 
 function attachSessionLocals(req, res, next) {
-    res.locals.session = req.session?.locals;
+    initializeSession(req);
+    res.locals.session = req.session.locals;
     next();
 }
 
-function updateSessionLocals(req, locals) {
+function initializeSession(req) {
     req.session ??= {};
     req.session.locals ??= {};
+}
+
+function updateSessionLocals(req, locals) {
+    initializeSession(req);
     Object.assign(req.session.locals, locals);
 }
 
-module.exports = {
-    sendResponse,
-    addPathInfo,
-    updateSessionLocals,
-    attachSessionLocals,
-};
+export { sendResponse, addPathInfo, updateSessionLocals, attachSessionLocals };

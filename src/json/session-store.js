@@ -1,6 +1,6 @@
-const { Store } = require("express-session");
-const fs = require("fs");
-const { HttpError } = require("../error.cjs");
+import { Store } from "express-session";
+import { readFileSync, writeFile } from "fs";
+import { HttpError } from "../error.js";
 
 class JsonSessionStore extends Store {
     #sessionStore;
@@ -8,9 +8,10 @@ class JsonSessionStore extends Store {
 
     constructor(sessionStorePath) {
         super();
-        this.#sessionStore = JSON.parse(fs.readFileSync(sessionStorePath));
+        const fileBuffer = readFileSync(sessionStorePath);
+        this.#sessionStore = fileBuffer.length ? JSON.parse(fileBuffer) : {};
         this.#sync = () => {
-            fs.writeFile(
+            writeFile(
                 sessionStorePath,
                 JSON.stringify(this.#sessionStore, null, 4),
                 (err) => {
@@ -60,4 +61,4 @@ class JsonSessionStore extends Store {
     }
 }
 
-module.exports = JsonSessionStore;
+export default JsonSessionStore;

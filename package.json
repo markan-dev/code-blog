@@ -1,15 +1,15 @@
 {
-    "name": "code_blog",
+    "name": "code-blog",
     "version": "1.0.0",
     "description": "",
     "main": "index.js",
     "scripts": {
-        "start": "node app.cjs"
+        "start": "node app.js"
     },
     "keywords": [],
     "author": "Marek Kandulski",
     "license": "ISC",
-    "type": "commonjs",
+    "type": "module",
     "dependencies": {
         "bcrypt": "^5.1.1",
         "bootstrap": "^5.3.3",
@@ -22,6 +22,7 @@
         "method-override": "^3.0.0",
         "multer": "^1.4.5-lts.1",
         "passport": "^0.7.0",
-        "passport-local": "^1.0.0"
+        "passport-local": "^1.0.0",
+        "serve-favicon": "^2.5.0"
     }
 }

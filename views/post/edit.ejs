@@ -2,7 +2,7 @@
 Editing post <%= title %>
 <%- contentFor("body") %>
 <%- include("./partials/form", {
-    action: `/post/${id}?_method=PUT`,
+    action: `${api.put.editPost}${id}?_method=PUT`,
     submitBtnValue: "Save",
 }) %>
 <script type="module">
@@ -10,7 +10,7 @@ import { onSubmit, createAlert, displayErrorAlert } from "/js/utils.js"
 
 document
     .getElementById("modal-confirm-btn")
-    .addEventListener("click", () => (window.location.href = "/post/<%= id %>"));
+    .addEventListener("click", () => (window.location.href = "<%= `${api.get.viewPost}${id}` %>"));
 
 onSubmit(document.getElementById("form"), (res) => {
     if (res.status === 204) {

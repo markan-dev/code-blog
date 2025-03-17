@@ -1,17 +1,50 @@
-<% const navLinks = session?.isAuthenticated ? config.navLinks.authenticated : config.navLinks.unauthenticated %>
+<%
+const navLinks = {
+    left: [{ text: "Explore", href: api.get.explorePosts }],
+    right: session.isAuthenticated ? [
+        { text: "Your Posts", href: api.get.yourPosts },
+        { text: "Account", href: api.get.account },
+        { text: "Log out", href: api.post.logOut },
+    ] : [
+        { text: "Register", href: api.get.register },
+        { text: "Log in", href: api.get.logIn },
+    ],
+};
+%>
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
-        <a class="navbar-brand" href="/"><img class="d-flex" src="/img/logo.png" style="height: 32px"></a>
+        <a class="navbar-brand" href="<%= api.get.home %>"><img class="d-flex" src="<%= public.images.icon %>" style="height: 32px"></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-lg-auto mb-lg-0">
-                <%- include("./nav_links", { links: navLinks.left }) %>
+                <%- include("./nav-links", { links: navLinks.left }) %>
             </ul>
             <ul class="navbar-nav mb-2 mb-lg-0">
-                <%- include("./nav_links", { links: navLinks.right }) %>
+                <%- include("./nav-links", { links: navLinks.right }) %>
             </ul>
         </div>
     </div>
 </nav>
+<script type="module">
+import { createAlert, displayErrorAlert } from "/js/utils.js";
+
+Array.from(document.getElementsByTagName("a"))
+    .filter((a) => new URL(a.href).pathname === "<%= api.post.logOut %>")
+    .forEach((a) =>
+        a.addEventListener("click", (e) => {
+            e.preventDefault();
+            fetch("<%= api.post.logOut %>", { method: "post" })
+                .then((res) => {
+                    if (res.status === 200) {
+                        createAlert("Logged out", "success");
+                        window.location.reload();
+                    } else {
+                        displayErrorAlert(res);
+                    }
+                })
+                .catch(console.error);
+        }),
+    );
+</script>

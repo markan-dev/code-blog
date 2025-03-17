@@ -1,4 +1,4 @@
-const { HttpError } = require("./error.cjs");
+import { HttpError } from "./error.js";
 
 function validateId(id) {
     const isValid = !isNaN(id);
@@ -25,7 +25,4 @@ function validateFields(fields) {
     };
 }
 
-module.exports = {
-    validateId,
-    validateFields,
-};
+export { validateId, validateFields };

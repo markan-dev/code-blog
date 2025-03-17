@@ -1,24 +1,3 @@
 {
-    "users": [
-        {
-            "username": "admin",
-            "password": "admin"
-        }
-    ],
-    "posts": [
-        null,
-        null,
-        {
-            "title": "asasd",
-            "iconPath": "/uploads/4b72025489ab91fc5d146b4565d626fa",
-            "content": "asdasd",
-            "authorId": 0
-        },
-        {
-            "title": "asdasdasdas",
-            "iconPath": "/uploads/c3dcdeed2f3a223bdb6b5317afa52a8d",
-            "content": "dasdasdasdasdasd",
-            "authorId": 0
-        }
-    ]
+    "users": [{ "username": "admin", "password": "admin" }]
 }

@@ -2,10 +2,10 @@
 <%= title %>
 <%- contentFor("body") %>
 <article class="p-0 mb-5">
-    <img src="<%= iconPath %>">
+    <img src="<%= iconPath %>" alt="">
     <p><%= content %></p>
     <h4>Author: <%= username ?? "unknown" %></h4>
-    <a class="btn btn-secondary px-3" href="<%= session?.postListPath ?? "post/explore" %>">Back</a>
+    <a class="btn btn-secondary px-3" href="<%= session.postListPath ?? api.get.explorePosts %>">Back</a>
     <a class="btn btn-primary mx-1 px-3" href="/post/edit/<%= id %>">Edit</a>
     <button type="button" class="btn btn-danger px-3" data-bs-toggle="modal" data-bs-target="#delete-confirmation">
         Delete
@@ -22,7 +22,9 @@
 import { createAlert, displayErrorAlert } from "/js/utils.js"
 
 document.getElementById("modal-confirm-btn").addEventListener("click", () => {
-    fetch("/post/<%= id %>?_method=DELETE", { method: "post" })
+    fetch("<%= `${api.delete.deletePost}${id}` %>?_method=DELETE", {
+        method: "post"
+    })
         .then(onDelete)
         .catch(console.error);
 });
@@ -30,7 +32,7 @@ document.getElementById("modal-confirm-btn").addEventListener("click", () => {
 function onDelete(res) {
     if (res.status === 204) {
         createAlert("Post deleted", "success");
-        window.location.href = "/post";
+        window.location.href = "<%= api.get.yourPosts %>";
         return;
     }
     displayErrorAlert(res);

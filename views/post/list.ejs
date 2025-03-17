@@ -12,13 +12,13 @@
         import { createAlert } from "/js/utils.js"
 
         createAlert(
-            `You haven't created any posts yet. Start sharing your thoughts and ideas by <a href="/post/create">creating a new post</a>.`,
+            `You haven't created any posts yet. Start sharing your thoughts and ideas by <a href="<%= api.get.createPost %>">creating a new post</a>.`,
             "info",
             true,
         );
     </script>
 <% } else if(typeof renderAddForm !== "undefined") { %>
     <div class="text-center">
-        <a href="/post/create" class="btn btn-primary my-4 px-3">Create new post</a>
+        <a href="<%= api.get.createPost %>" class="btn btn-primary my-4 px-3">Create new post</a>
     </div>
 <% } %>

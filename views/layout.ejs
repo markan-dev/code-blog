@@ -3,15 +3,15 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
-        <link rel="stylesheet" type="text/css" href="/css/style.css">
-        <link rel="icon" href="/img/logo.png">
+        <% public.styles.forEach((style) => { %>
+            <link rel="stylesheet" href="<%= style %>">
+        <% }) %>
         <title>CodeBlog - <%= title %></title>
     </head>
     <body data-bs-theme="dark" class="d-flex flex-column min-vh-100">
         <% if(typeof disableNavbar === "undefined") { %>
         <header class="sticky-top shadow">
-            <%- include("partials/navbar") %>
+            <%- include("./partials/navbar") %>
         </header>
         <% } %>
         <main class="<%= typeof centerContent !== "undefined" ? "align-content-center " : "" %>flex-fill container position-relative mb-5">
@@ -23,9 +23,10 @@
             <div id="alert-container"></div>
         </main>
         <footer class="text-center">
-            <%- include("partials/footer") %>
+            <%- include("./partials/footer") %>
         </footer>
-        <script src="/js/bootstrap.min.js"></script>
-        <script src="/js/main.js" type="module"></script>
+        <% public.scripts.forEach((script) => { %>
+            <script src="<%= script %>"></script>
+        <% }) %>
     </body>
 </html>

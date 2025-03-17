@@ -1,4 +1,4 @@
-export { onSubmit, createAlert, displayErrorAlert };
+export { onSubmit, createAlert, displayErrorAlert, toggleClass };
 
 const alertContainer = document.getElementById("alert-container");
 
@@ -34,5 +34,15 @@ function displayErrorAlert(res) {
         .then(({ message }) => {
             createAlert(`Error ${res.status}: "${message}"`, "danger");
         })
-        .catch(console.error);
+        .catch(() => createAlert(`Error ${res.status}`, "danger"));
+}
+
+function toggleClass(elements, className, shouldAdd) {
+    elements.forEach((element) => {
+        if (shouldAdd) {
+            element.classList.add(className);
+        } else {
+            element.classList.remove(className);
+        }
+    });
 }

@@ -1,9 +1,11 @@
-# Form + link + Register
+# Search
+
+# Register
 
 # Privileges
-# isAuthenticated + unauthorized = 401
-
-# {}
+- isAuthenticated
+- unauthorizedError = 401
+- req.user
 
 # Change Password
 
@@ -11,6 +13,6 @@
 
 # Comments
 
-# Search
-
-# Adding photos
+# Post Form
+- multiple photos & text
+- server validation indicators

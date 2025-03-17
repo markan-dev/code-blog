@@ -1,12 +1,9 @@
 <%- contentFor("title") %>
-Sign In
+Log in
 <%- contentFor("body") %>
-<div class="text-center mt-5 py-3">
-    <%- include("../partials/logo", { size: "4rem" })%>
-    <h1 class="mt-3">Sign in to CodeBlog</h1>
-</div>
-<%- include("partials/form", {
-    action: "/user/sign_in",
+<%- include("./partials/form", {
+    title: "Log in to CodeBlog",
+    action: api.post.logIn,
     fields: [
         {
             label: "Username",
@@ -20,10 +17,15 @@ Sign In
             invalidFeedback: "Please provide a password."
         }
     ],
-    submitBtnValue: "Sign in",
+    submitBtnValue: "Log in",
+    link: {
+        prefix: "Don't have an account? ",
+        href: api.get.register,
+        value: "Register here"
+    }
 }) %>
 <script type="module">
-import { onSubmit, createAlert, displayErrorAlert } from "/js/utils.js";
+import { onSubmit, createAlert, displayErrorAlert, toggleClass } from "/js/utils.js";
 
 const form = document.getElementById("form");
 const inputFields = Array.from(document.getElementsByTagName("input"));
@@ -31,17 +33,7 @@ const invalidFeedbacks = Array.from(
     document.getElementsByClassName("invalid-feedback"),
 );
 
-const toggleClass = (elements, className, shouldAdd) => {
-    elements.forEach((element) => {
-        if (shouldAdd) {
-            element.classList.add(className);
-        } else {
-            element.classList.remove(className);
-        }
-    });
-};
-
-const toggleServerErrorIndicators = (isVisible) => {
+function toggleServerErrorIndicators(isVisible) {
     toggleClass(inputFields, "is-invalid", isVisible);
     toggleClass(invalidFeedbacks, "d-none", isVisible);
 };
@@ -51,7 +43,7 @@ form.addEventListener("submit", () => toggleServerErrorIndicators(false));
 onSubmit(form, (res) => {
     if (res.status === 200) {
         createAlert("Logged in", "success");
-        window.location.href = "/post";
+        window.location.href = "<%= api.get.yourPosts %>";
     } else {
         form.classList.remove("was-validated");
         toggleServerErrorIndicators(true);

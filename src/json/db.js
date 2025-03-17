@@ -1,13 +1,14 @@
-const fs = require("fs");
+import { readFileSync, writeFile } from "fs";
 
 class jsonDB {
     #db;
     #sync;
 
     constructor(dbPath) {
-        this.#db = JSON.parse(fs.readFileSync(dbPath));
+        const fileBuffer = readFileSync(dbPath);
+        this.#db = fileBuffer.length ? JSON.parse(fileBuffer) : {};
         this.#sync = () => {
-            fs.writeFile(dbPath, JSON.stringify(this.#db, null, 4), (err) => {
+            writeFile(dbPath, JSON.stringify(this.#db, null, 4), (err) => {
                 if (err) {
                     console.error(err);
                 }
@@ -15,20 +16,24 @@ class jsonDB {
         };
     }
 
+    #getTable(tableName) {
+        return (this.#db[tableName] ??= []);
+    }
+
     select(...fieldNames) {
-        return new Select(this.#db, fieldNames);
+        return new Select(this.#getTable.bind(this), fieldNames);
     }
 
     insertInto(tableName) {
-        return new InsertInto(this.#db[tableName], this.#sync);
+        return new InsertInto(this.#getTable(tableName), this.#sync);
     }
 
     deleteFrom(tableName) {
-        return new DeleteFrom(this.#db[tableName], this.#sync);
+        return new DeleteFrom(this.#getTable(tableName), this.#sync);
     }
 
     update(tableName) {
-        return new Update(this.#db[tableName], this.#sync);
+        return new Update(this.#getTable(tableName), this.#sync);
     }
 }
 
@@ -55,33 +60,33 @@ function filterObj(obj, keys) {
 }
 
 class Select {
-    #rawDb;
+    #tableGetter;
     #fieldNames;
 
-    constructor(rawDb, fieldNames) {
-        this.#rawDb = rawDb;
+    constructor(tableGetter, fieldNames) {
+        this.#tableGetter = tableGetter;
         this.#fieldNames = fieldNames;
     }
 
     from(tableName) {
-        return new SelectFrom(this.#rawDb, this.#fieldNames, tableName);
+        return new SelectFrom(this.#tableGetter, this.#fieldNames, tableName);
     }
 }
 
 class SelectFrom {
-    #rawDb;
+    #tableGetter;
     #fieldNames;
     #rows;
 
-    constructor(rawDb, fieldNames, tableName) {
-        this.#rawDb = rawDb;
+    constructor(tableGetter, fieldNames, tableName) {
+        this.#tableGetter = tableGetter;
         this.#fieldNames = fieldNames;
-        this.#rows = this.#rawDb[tableName];
+        this.#rows = this.#tableGetter(tableName);
     }
 
     leftJoin(tableName, foreignKey) {
         this.#rows.forEach((r) =>
-            r ? { ...r, ...this.#rawDb[tableName][r[foreignKey]] } : null,
+            r ? { ...r, ...this.#tableGetter(tableName)[r[foreignKey]] } : r,
         );
         return this;
     }
@@ -201,4 +206,4 @@ class UpdateSet {
     }
 }
 
-module.exports = jsonDB;
+export default jsonDB;
