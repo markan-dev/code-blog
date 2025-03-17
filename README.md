@@ -1,4 +1,3 @@
+# code-blog
 
-Tetris V3
-
-This is Tetris written in Rust.
+This is Blog about code editors written in Node js.
