@@ -3,7 +3,9 @@ import { HttpError } from "../src/error.js";
 import api from "../config/api.js";
 import passport from "passport";
 import connect from "../src/connect.js";
-import { sendResponse, updateSessionLocals } from "../src/utils.js";
+import { updateSessionLocals } from "../src/session.js";
+import { sendResponse } from "../src/utils.js";
+import { handleValidation, validateFields } from "../src/validate.js";
 import { Strategy as LocalStrategy } from "passport-local";
 import multer from "multer";
 
@@ -11,6 +13,10 @@ const upload = multer();
 
 passport.use(
     new LocalStrategy((username, password, done) => {
+        const fields = { username, password };
+        if (!handleValidation(validateFields(fields), next)) {
+            return;
+        }
         const user = connect
             .select("*")
             .from("users")

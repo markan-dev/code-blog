@@ -9,7 +9,8 @@ import method_override from "method-override";
 import passport from "passport";
 import path from "path";
 import session from "express-session";
-import { addPathInfo, attachSessionLocals } from "./src/utils.js";
+import { addPathInfo } from "./src/utils.js";
+import { attachSessionLocals } from "./src/session.js";
 import { HttpError, handleError } from "./src/error.js";
 
 const app = express();
@@ -18,11 +19,22 @@ app.locals.api = config.api;
 app.locals.public = config.publicFiles;
 app.set("view engine", "ejs");
 app.set("views", path.join(import.meta.dirname, config.dirs.views));
+
 app.use(express.urlencoded({ extended: true }));
 app.use(method_override("_method"));
 app.use(express.static(path.join(import.meta.dirname, config.dirs.public)));
 app.use(express.static(path.join(import.meta.dirname, config.dirs.bootstrap)));
 app.use(expressLayouts);
+app.use(
+    favicon(
+        path.join(
+            import.meta.dirname,
+            config.dirs.public,
+            config.publicFiles.images.icon,
+        ),
+    ),
+);
+
 app.use(
     session({
         secret: config.session.secret,
@@ -34,29 +46,21 @@ app.use(
         cookie: { secure: true },
     }),
 );
+
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(addPathInfo);
-app.use(
-    favicon(
-        path.join(
-            import.meta.dirname,
-            config.dirs.public,
-            config.publicFiles.images.icon,
-        ),
-    ),
-);
 app.use(attachSessionLocals);
 
 const routesDir = path.join(import.meta.dirname, config.dirs.routes);
-
 const sslOptions = {
     key: readFileSync(path.join(import.meta.dirname, config.ssl.keyPath)),
     cert: readFileSync(path.join(import.meta.dirname, config.ssl.certPath)),
 };
+const jsFileRegExp = /\.c|m?js$/;
 
 const routes = readdirSync(routesDir)
-    .filter((f) => /\.c|m?js$/.test(f))
+    .filter((f) => jsFileRegExp.test(f))
     .map(async (file) => import(path.join(routesDir, file)));
 
 Promise.all(routes).then((routes) => {

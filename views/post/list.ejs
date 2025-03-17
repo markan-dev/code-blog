@@ -2,7 +2,7 @@
 <%= title %>
 <%- contentFor("body") %>
 <div class="col-lg-6 m-auto">
-    <input class="search-bar shadow form-control bg-dark-subtle mb-5 mx-auto" type="search" placeholder="Search" aria-label="Search">
+    <input id="search-bar" class="search-bar shadow form-control bg-dark-subtle mb-5 mx-auto" type="search" placeholder="Search" aria-label="Search">
     <% posts.forEach((post) => { %>
         <%- include("./partials/card", post) %>
     <% }) %>
@@ -22,3 +22,21 @@
         <a href="<%= api.get.createPost %>" class="btn btn-primary my-4 px-3">Create new post</a>
     </div>
 <% } %>
+<script type="module">
+import { toggleClass } from "/js/utils.js";
+
+const posts = Array.from(document.getElementsByClassName("post-card"));
+
+document
+    .getElementById("search-bar")
+    .addEventListener("input", (e) => filterPosts(e.target.value));
+
+function filterPosts(searchText) {
+    toggleClass(posts, "d-none", true);
+    const searchResults = posts.filter((p) =>
+        p.getAttribute("title").toLowerCase().includes(searchText.trim().toLowerCase()),
+    );
+    toggleClass(searchResults, "d-none", false);
+}
+
+</script>

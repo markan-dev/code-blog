@@ -5,8 +5,13 @@ import api from "../config/api.js";
 import dirsConfig from "../config/dirs.js";
 import uploadsConfig from "../config/uploads.js";
 import connect from "../src/connect.js";
-import { sendResponse, updateSessionLocals } from "../src/utils.js";
-import { validateId, validateFields } from "../src/validate.js";
+import { sendResponse } from "../src/utils.js";
+import { updateSessionLocals } from "../src/session.js";
+import {
+    validateId,
+    validateFields,
+    handleValidation,
+} from "../src/validate.js";
 import { HttpError } from "../src/error.js";
 
 const router = Router();
@@ -81,7 +86,7 @@ router.get(api.get.createPost, (_req, res) => {
 
 router.get(`${api.get.viewPost}:id`, (req, res, next) => {
     const id = parseInt(req.params.id, 10);
-    if (!handleValidationErrorJson(validateId(id), next)) {
+    if (!handleValidation(validateId(id), next)) {
         return;
     }
     const post = connect
@@ -98,7 +103,7 @@ router.get(`${api.get.viewPost}:id`, (req, res, next) => {
 
 router.get(`${api.get.editPost}:id`, (req, res, next) => {
     const id = parseInt(req.params.id, 10);
-    if (!handleValidationErrorJson(validateId(id), next)) {
+    if (!handleValidation(validateId(id), next)) {
         return;
     }
     const post = connect
@@ -119,14 +124,6 @@ function getFields(req) {
     return { title, icon, content };
 }
 
-function handleValidationErrorJson(validationResult, next) {
-    const { isValid, err } = validationResult;
-    if (!isValid) {
-        next(err);
-    }
-    return isValid;
-}
-
 function handleUpload(req, res, next, callback) {
     upload(req, res, (err) => {
         if (err) {
@@ -139,7 +136,7 @@ function handleUpload(req, res, next, callback) {
 
 function createPostHandler(req, res, next) {
     const fields = getFields(req);
-    if (!handleValidationErrorJson(validateFields(fields), next)) {
+    if (!handleValidation(validateFields(fields), next)) {
         return;
     }
     const { insertId } = connect.insertInto("posts").values({
@@ -157,7 +154,7 @@ router.post(api.post.createPost, (req, res, next) => {
             next(err);
         } else {
             const fields = getFields(req);
-            if (!handleValidationErrorJson(validateFields(fields), next)) {
+            if (!handleValidation(validateFields(fields), next)) {
                 return;
             }
             const { insertId } = connect.insertInto("posts").values({
@@ -173,11 +170,11 @@ router.post(api.post.createPost, (req, res, next) => {
 
 function editPostHandler(req, res, next) {
     const id = parseInt(req.params.id, 10);
-    if (!handleValidationErrorJson(validateId(id), res)) {
+    if (!handleValidation(validateId(id), res)) {
         return;
     }
     const fields = getFields(req);
-    if (!handleValidationErrorJson(validateFields(fields), res)) {
+    if (!handleValidation(validateFields(fields), res)) {
         return;
     }
     const { affectedRows } = connect
@@ -205,7 +202,7 @@ router.put(`${api.put.editPost}:id`, (req, res, next) => {
 
 router.delete(`${api.delete.deletePost}:id`, (req, res, next) => {
     const id = parseInt(req.params.id, 10);
-    if (!handleValidationErrorJson(validateId(id), res)) {
+    if (!handleValidation(validateId(id), res)) {
         return;
     }
     const { affectedRows } = connect

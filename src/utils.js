@@ -12,20 +12,4 @@ function addPathInfo(req, res, next) {
     next();
 }
 
-function attachSessionLocals(req, res, next) {
-    initializeSession(req);
-    res.locals.session = req.session.locals;
-    next();
-}
-
-function initializeSession(req) {
-    req.session ??= {};
-    req.session.locals ??= {};
-}
-
-function updateSessionLocals(req, locals) {
-    initializeSession(req);
-    Object.assign(req.session.locals, locals);
-}
-
-export { sendResponse, addPathInfo, updateSessionLocals, attachSessionLocals };
+export { sendResponse, addPathInfo };

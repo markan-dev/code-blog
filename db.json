@@ -1,3 +1,28 @@
 {
-    "users": [{ "username": "admin", "password": "admin" }]
+    "users": [
+        {
+            "username": "admin",
+            "password": "admin"
+        }
+    ],
+    "posts": [
+        {
+            "title": "asdas",
+            "iconPath": "/uploads/fd268cd907311ac77ca2e5873c96368f",
+            "content": "dasdasd",
+            "authorId": 0
+        },
+        {
+            "title": "zed",
+            "iconPath": "/uploads/328f60a92201f88ea9b860304999819d",
+            "content": "dsadfsdfsdfsdf",
+            "authorId": 0
+        },
+        {
+            "title": "VSCode",
+            "iconPath": "/uploads/db8955d896564d8d9afd5f9fade48b3e",
+            "content": "sadfsdf",
+            "authorId": 0
+        }
+    ]
 }

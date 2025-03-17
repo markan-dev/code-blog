@@ -25,4 +25,12 @@ function validateFields(fields) {
     };
 }
 
-export { validateId, validateFields };
+function handleValidation(validationResult, next) {
+    const { isValid, err } = validationResult;
+    if (!isValid) {
+        next(err);
+    }
+    return isValid;
+}
+
+export { validateId, validateFields, handleValidation };
