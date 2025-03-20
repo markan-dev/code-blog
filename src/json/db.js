@@ -1,23 +1,17 @@
-import { readFileSync, writeFile } from "fs";
+import { createStore } from "./create-store.js";
 
 class jsonDB {
-    #db;
+    #store;
     #sync;
 
-    constructor(dbPath) {
-        const fileBuffer = readFileSync(dbPath);
-        this.#db = fileBuffer.length ? JSON.parse(fileBuffer) : {};
-        this.#sync = () => {
-            writeFile(dbPath, JSON.stringify(this.#db, null, 4), (err) => {
-                if (err) {
-                    console.error(err);
-                }
-            });
-        };
+    constructor(filePath) {
+        const { store, sync } = createStore(filePath);
+        this.#store = store;
+        this.#sync = sync;
     }
 
     #getTable(tableName) {
-        return (this.#db[tableName] ??= []);
+        return (this.#store[tableName] ??= []);
     }
 
     select(...fieldNames) {
@@ -46,9 +40,7 @@ function select(fieldNames, table) {
 function createTable(rawTable) {
     return Object.entries(rawTable)
         .filter(([_, r]) => r)
-        .map(([id, f]) => {
-            return { ...f, id: parseInt(id) };
-        });
+        .map(([id, f]) => ({ ...f, id: parseInt(id) }));
 }
 
 function filterObj(obj, keys) {
@@ -69,7 +61,11 @@ class Select {
     }
 
     from(tableName) {
-        return new SelectFrom(this.#tableGetter, this.#fieldNames, tableName);
+        return new SelectFrom(
+            this.#tableGetter,
+            this.#fieldNames,
+            this.#tableGetter(tableName),
+        );
     }
 }
 
@@ -78,28 +74,40 @@ class SelectFrom {
     #fieldNames;
     #rows;
 
-    constructor(tableGetter, fieldNames, tableName) {
+    constructor(tableGetter, fieldNames, rows) {
         this.#tableGetter = tableGetter;
         this.#fieldNames = fieldNames;
-        this.#rows = this.#tableGetter(tableName);
+        this.#rows = rows;
     }
 
     leftJoin(tableName, foreignKey) {
-        this.#rows.forEach((r) =>
-            r ? { ...r, ...this.#tableGetter(tableName)[r[foreignKey]] } : r,
+        return new SelectFrom(
+            this.#tableGetter,
+            this.#fieldNames,
+            this.#rows.map((r) =>
+                r
+                    ? { ...r, ...this.#tableGetter(tableName)[r[foreignKey]] }
+                    : null,
+            ),
         );
-        return this;
     }
 
-    fetch_all() {
-        return select(this.#fieldNames, createTable(this.#rows));
+    *fetch_all() {
+        const result = select(this.#fieldNames, createTable(this.#rows));
+        for (const row of result) {
+            yield row;
+        }
     }
 
     fetch_one() {
-        return this.fetch_all()[0];
+        return this.fetch_all().next().value;
     }
 
-    where(predicate) {
+    where(queryFilter) {
+        const predicate = (r) =>
+            Object.entries(queryFilter).every(
+                ([fieldName, value]) => r[fieldName] === value,
+            );
         return new SelectFromWhere(this.#fieldNames, this.#rows, predicate);
     }
 }
@@ -115,15 +123,18 @@ class SelectFromWhere {
         this.#predicate = predicate;
     }
 
-    fetch_all() {
-        return select(
+    *fetch_all() {
+        const result = select(
             this.#fieldNames,
             createTable(this.#rows).filter(this.#predicate),
         );
+        for (const row of result) {
+            yield row;
+        }
     }
 
     fetch_one() {
-        return this.fetch_all()[0];
+        return this.fetch_all().next().value;
     }
 }
 
@@ -136,9 +147,9 @@ class InsertInto {
         this.#sync = sync;
     }
 
-    values(...rows) {
+    async values(...rows) {
         this.#rawTable.push(...rows);
-        this.#sync();
+        await this.#sync();
         return {
             affectedRows: rows.length,
             insertId: rows.length === 1 ? this.#rawTable.length - 1 : null,
@@ -155,7 +166,7 @@ class DeleteFrom {
         this.#sync = sync;
     }
 
-    where(predicate) {
+    async where(predicate) {
         let affectedRows = 0;
         createTable(this.#rawTable).forEach((r) => {
             if (predicate(r)) {
@@ -163,7 +174,7 @@ class DeleteFrom {
                 ++affectedRows;
             }
         });
-        this.#sync();
+        await this.#sync();
         return { affectedRows };
     }
 }
@@ -193,7 +204,7 @@ class UpdateSet {
         this.#obj = obj;
     }
 
-    where(predicate) {
+    async where(predicate) {
         let affectedRows = 0;
         createTable(this.#rawTable).forEach((r) => {
             if (predicate(r)) {
@@ -201,7 +212,7 @@ class UpdateSet {
                 ++affectedRows;
             }
         });
-        this.#sync();
+        await this.#sync();
         return { affectedRows };
     }
 }

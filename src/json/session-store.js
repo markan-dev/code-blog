@@ -1,63 +1,43 @@
 import { Store } from "express-session";
-import { readFileSync, writeFile } from "fs";
-import { HttpError } from "../error.js";
+import { createStore } from "./create-store.js";
 
 class JsonSessionStore extends Store {
-    #sessionStore;
+    #store;
     #sync;
 
-    constructor(sessionStorePath) {
+    constructor(filePath) {
         super();
-        const fileBuffer = readFileSync(sessionStorePath);
-        this.#sessionStore = fileBuffer.length ? JSON.parse(fileBuffer) : {};
-        this.#sync = () => {
-            writeFile(
-                sessionStorePath,
-                JSON.stringify(this.#sessionStore, null, 4),
-                (err) => {
-                    if (err) {
-                        console.error(err);
-                    }
-                },
-            );
-        };
+        const { store, sync } = createStore(filePath);
+        this.#store = store;
+        this.#sync = sync;
     }
 
     get(sid, callback) {
-        callback(null, this.#sessionStore[sid]);
+        callback(null, this.#store[sid]);
     }
 
-    set(sid, session, callback) {
-        this.#sessionStore[sid] = session;
-        this.#sync();
+    async set(sid, session, callback) {
+        this.#store[sid] = session;
+        await this.#sync();
         callback(null);
     }
 
-    destroy(sid, callback) {
-        delete this.#sessionStore[sid];
-        this.#sync();
+    async destroy(sid, callback) {
+        delete this.#store[sid];
+        await this.#sync();
         callback(null);
     }
 
     length(callback) {
-        callback(null, Object.keys(this.#sessionStore).length);
+        callback(null, Object.keys(this.#store).length);
     }
 
-    clear(callback) {
-        this.#sessionStore = {};
-        this.#sync();
+    async clear(callback) {
+        Object.keys(this.#store).forEach((key) => {
+            delete this.#store[key];
+        });
+        await this.#sync();
         callback(null);
-    }
-
-    touch(sid, session, callback) {
-        const currentSession = this.#sessionStore[sid];
-        if (currentSession) {
-            currentSession.cookie = session.cookie;
-            this.#sync();
-            callback(null);
-        } else {
-            callback(new HttpError(500, "Session not found"));
-        }
     }
 }
 

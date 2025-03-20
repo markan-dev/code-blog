@@ -2,26 +2,42 @@
     "users": [
         {
             "username": "admin",
-            "password": "admin"
+            "password": "$2b$10$RvGKN2K9nkWlBUXYsw0pLOJyPbgmaso3z8SrTEN6hRlJZcbyHjmuO"
+        },
+        {
+            "username": "user",
+            "password": "$2b$10$okcpwwpQ76P.kYGUgiWSWe52QL0jnozikM7ypFQZZmzRnHQFZVFn6"
+        },
+        {
+            "username": "user2",
+            "password": "$2b$10$RAP78pc/4klL8bDQfMl3puBZibs7nf0JzdkODtMM3PXXq4T7Hc1YO"
         }
     ],
     "posts": [
-        {
-            "title": "asdas",
-            "iconPath": "/uploads/fd268cd907311ac77ca2e5873c96368f",
-            "content": "dasdasd",
-            "authorId": 0
-        },
-        {
-            "title": "zed",
-            "iconPath": "/uploads/328f60a92201f88ea9b860304999819d",
-            "content": "dsadfsdfsdfsdf",
-            "authorId": 0
-        },
+        null,
+        null,
         {
             "title": "VSCode",
-            "iconPath": "/uploads/db8955d896564d8d9afd5f9fade48b3e",
-            "content": "sadfsdf",
+            "content": "Junky syf",
+            "icon": "/uploads/8e633575f1a1efa23292ae5ef8cf653d",
+            "authorId": 0
+        },
+        {
+            "title": "Zed",
+            "content": "The best!",
+            "icon": "/uploads/cf733038952ded1d97a71de1afa1df44",
+            "authorId": 0
+        },
+        {
+            "title": "Vim",
+            "content": "\r\n\r\n",
+            "icon": "/uploads/694577a682b4b36443238723a97f4ac4",
+            "authorId": 0
+        },
+        {
+            "title": "Sublime",
+            "content": "Sas",
+            "icon": "/uploads/fa934178e6ff52e53462d11693b596f1",
             "authorId": 0
         }
     ]

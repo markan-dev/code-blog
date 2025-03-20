@@ -10,7 +10,7 @@ import { onSubmit, createAlert, displayErrorAlert } from "/js/utils.js"
 
 document
     .getElementById("modal-confirm-btn")
-    .addEventListener("click", () => (window.location.href = "<%= `${api.get.viewPost}${id}` %>"));
+    .addEventListener("click", () => (window.location.href = "<%= `${api.get.postDetails}${id}` %>"));
 
 onSubmit(document.getElementById("form"), (res) => {
     if (res.status === 204) {

@@ -17,7 +17,7 @@ Register
             invalidFeedback: "Please provide a password."
         }, {
             label: "Repeat Password",
-            name: "repeat-password",
+            name: "repeatPassword",
             type: "password",
             invalidFeedback: "Please repeat the password."
         }
@@ -48,7 +48,7 @@ form.addEventListener("submit", () => toggleServerErrorIndicators(false));
 onSubmit(form, (res) => {
     if (res.status === 200) {
         createAlert("Registered", "success");
-        // window.location.href = "<%= api.get.logIn %>";
+        window.location.href = "<%= api.get.logIn %>";
     } else {
         form.classList.remove("was-validated");
         toggleServerErrorIndicators(true);

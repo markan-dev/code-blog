@@ -1,7 +1,7 @@
 const dirsConfig = {
     bootstrap: "node_modules/bootstrap/dist",
     public: "public",
-    routes: "routes",
+    routes: "src/routes",
     uploads: "uploads",
     views: "views",
 };

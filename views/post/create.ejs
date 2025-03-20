@@ -10,13 +10,13 @@ import { onSubmit, createAlert, displayErrorAlert } from "/js/utils.js"
 
 document
     .getElementById("modal-confirm-btn")
-    .addEventListener("click", () => (window.location.href = "<%= api.get.yourPosts %>"));
+    .addEventListener("click", () => (window.location.href = "<%= api.get.postList %>"));
 
 onSubmit(document.getElementById("form"), (res) => {
     if (res.status === 201) {
         res.json().then(({ id }) => {
             createAlert("Post created", "success");
-            window.location.href = `<%= api.get.viewPost %>${id}`;
+            window.location.href = `<%= api.get.postDetails %>${id}`;
         });
     } else {
         displayErrorAlert(res);

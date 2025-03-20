@@ -1,8 +1,6 @@
-export { onSubmit, createAlert, displayErrorAlert, toggleClass };
-
 const alertContainer = document.getElementById("alert-container");
 
-function createAlert(innerHTML, colorVariant, persistent) {
+export function createAlert(innerHTML, colorVariant, persistent) {
     const node = document.createElement("div");
     node.classList.add("alert", "text-center", `alert-${colorVariant}`);
     node.innerHTML = innerHTML;
@@ -13,7 +11,7 @@ function createAlert(innerHTML, colorVariant, persistent) {
     alertContainer.insertAdjacentElement("afterbegin", node);
 }
 
-function onSubmit(form, callback) {
+export function onSubmit(form, callback) {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         form.classList.add("was-validated");
@@ -29,7 +27,7 @@ function onSubmit(form, callback) {
     });
 }
 
-function displayErrorAlert(res) {
+export function displayErrorAlert(res) {
     res.json()
         .then(({ message }) => {
             createAlert(`Error ${res.status}: "${message}"`, "danger");
@@ -37,7 +35,7 @@ function displayErrorAlert(res) {
         .catch(() => createAlert(`Error ${res.status}`, "danger"));
 }
 
-function toggleClass(elements, className, shouldAdd) {
+export function toggleClass(elements, className, shouldAdd) {
     elements.forEach((element) => {
         if (shouldAdd) {
             element.classList.add(className);

@@ -1,14 +1,14 @@
 export const apiConfig = {
     get: {
-        account: "/account",
+        userDetails: "/user",
         createPost: "/post/create",
         editPost: "/post/edit/",
-        explorePosts: "/explore",
+        explore: "/post/explore",
         home: "/",
-        logIn: "/log_in",
-        register: "/register",
-        viewPost: "/post/view/",
-        yourPosts: "/your_posts",
+        logIn: "/user/log_in",
+        register: "/user/register",
+        postDetails: "/post/details/",
+        postList: "/posts",
     },
     post: {
         logOut: "/log_out",

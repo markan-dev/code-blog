@@ -3,11 +3,13 @@
 <%- contentFor("body") %>
 <div class="col-lg-6 m-auto">
     <input id="search-bar" class="search-bar shadow form-control bg-dark-subtle mb-5 mx-auto" type="search" placeholder="Search" aria-label="Search">
-    <% posts.forEach((post) => { %>
+    <%
+    let postsEmpty = true;
+    for (const post of posts) { postsEmpty = false; %>
         <%- include("./partials/card", post) %>
-    <% }) %>
+    <% } %>
 </div>
-<% if(posts.length === 0) { %>
+<% if(postsEmpty) { %>
     <script type="module">
         import { createAlert } from "/js/utils.js"
 

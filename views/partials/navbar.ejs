@@ -1,9 +1,9 @@
 <%
 const navLinks = {
-    left: [{ text: "Explore", href: api.get.explorePosts }],
+    left: [{ text: "Explore", href: api.get.explore }],
     right: session.isAuthenticated ? [
-        { text: "Your Posts", href: api.get.yourPosts },
-        { text: "Account", href: api.get.account },
+        { text: "Your Posts", href: api.get.postList },
+        { text: "Account", href: api.get.userDetails },
         { text: "Log out", href: api.post.logOut },
     ] : [
         { text: "Register", href: api.get.register },
