@@ -1,20 +1,8 @@
-import { HttpError } from "../error.js";
+import HttpError from "../http-error.js";
 import { updateSessionLocals } from "../session.js";
 import { sendResponse } from "../utils.js";
 import { hash } from "bcrypt";
-import passport from "passport";
 import * as User from "../models/user.js";
-
-function logIn(user, req, res, next) {
-    req.logIn(user, (err) => {
-        if (err) {
-            next(err);
-        } else {
-            updateSessionLocals(req, { isAuthenticated: true });
-            sendResponse(res, 200);
-        }
-    });
-}
 
 export function userDetailsGet(_req, res) {
     res.render("user/details");
@@ -34,16 +22,9 @@ export function userLogInGet(_req, res) {
     });
 }
 
-export function userLoginPost(req, res, next) {
-    passport.authenticate("local", (err, user, errInfo, statusCode) => {
-        if (err) {
-            next(err);
-        } else if (!user) {
-            next(new HttpError(statusCode, errInfo.message));
-        } else {
-            logIn(user, req, res, next);
-        }
-    })(req, res, next);
+export function userLoginPost(req, res) {
+    updateSessionLocals(req, { isAuthenticated: true });
+    sendResponse(res, 200);
 }
 
 export async function userRegisterPost(req, res, next) {
@@ -55,6 +36,7 @@ export async function userRegisterPost(req, res, next) {
         await User.create({
             username,
             password: await hash(password, 10),
+            permissionLevel: 1,
         });
         sendResponse(res, 200);
     }

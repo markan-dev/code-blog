@@ -2,42 +2,15 @@
     "users": [
         {
             "username": "admin",
-            "password": "$2b$10$RvGKN2K9nkWlBUXYsw0pLOJyPbgmaso3z8SrTEN6hRlJZcbyHjmuO"
-        },
-        {
-            "username": "user",
-            "password": "$2b$10$okcpwwpQ76P.kYGUgiWSWe52QL0jnozikM7ypFQZZmzRnHQFZVFn6"
-        },
-        {
-            "username": "user2",
-            "password": "$2b$10$RAP78pc/4klL8bDQfMl3puBZibs7nf0JzdkODtMM3PXXq4T7Hc1YO"
+            "password": "$2b$10$YYU1NeVWADmbYmnXeKEnXezYJtNkD2wNvntKEaiYtC1RRroYNSqZ6",
+            "permissionLevel": 1
         }
     ],
     "posts": [
-        null,
-        null,
-        {
-            "title": "VSCode",
-            "content": "Junky syf",
-            "icon": "/uploads/8e633575f1a1efa23292ae5ef8cf653d",
-            "authorId": 0
-        },
         {
             "title": "Zed",
-            "content": "The best!",
-            "icon": "/uploads/cf733038952ded1d97a71de1afa1df44",
-            "authorId": 0
-        },
-        {
-            "title": "Vim",
-            "content": "\r\n\r\n",
-            "icon": "/uploads/694577a682b4b36443238723a97f4ac4",
-            "authorId": 0
-        },
-        {
-            "title": "Sublime",
-            "content": "Sas",
-            "icon": "/uploads/fa934178e6ff52e53462d11693b596f1",
+            "iconPath": "/uploads/3baa589515d0988ecf8c44e4a7d858bf",
+            "content": "The best editor out there!",
             "authorId": 0
         }
     ]

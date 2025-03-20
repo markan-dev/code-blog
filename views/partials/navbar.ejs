@@ -39,7 +39,7 @@ Array.from(document.getElementsByTagName("a"))
                 .then((res) => {
                     if (res.status === 200) {
                         createAlert("Logged out", "success");
-                        window.location.reload();
+                        window.location.href = "<%= api.get.explore %>";
                     } else {
                         displayErrorAlert(res);
                     }

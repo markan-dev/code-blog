@@ -1,19 +1,22 @@
 import { connect } from "../../app.js";
+import { filterObject, matchObject } from "../object.js";
 
-function findQuery(queryFilter) {
+const fields = ["title", "iconPath", "content", "authorId"];
+
+function findQuery(filter) {
     return connect
         .select("*")
         .from("posts")
         .leftJoin("users", "authorId")
-        .where(queryFilter);
+        .where((r) => matchObject(r, filter));
 }
 
-export function find(queryFilter) {
-    return findQuery(queryFilter).fetch_all();
+export function find(filter) {
+    return findQuery(filter).fetch_all();
 }
 
-export function findOne(queryFilter) {
-    return findQuery(queryFilter).fetch_one();
+export function findOne(filter) {
+    return findQuery(filter).fetch_one();
 }
 
 export function getAll() {
@@ -27,12 +30,14 @@ export function getAll() {
 export async function updateById(id, values) {
     return await connect
         .update("posts")
-        .set(values)
+        .set(filterObject(values, fields))
         .where((r) => r.id === id);
 }
 
 export async function create(values) {
-    return await connect.insertInto("posts").values(values);
+    return await connect
+        .insertInto("posts")
+        .values(filterObject(values, fields));
 }
 
 export async function deleteById(id) {

@@ -8,15 +8,22 @@ import {
     handleUpload,
     updatePostListPath,
     throwPostNotFoundError,
+    authPostOwnerAndAdmin,
 } from "../middleware/post.js";
+import { authenticate } from "../middleware/auth.js";
 
 const router = Router();
 
-router.get(api.get.postList, updatePostListPath, controller.postListGet);
+router.get(
+    api.get.postList,
+    authenticate,
+    updatePostListPath,
+    controller.postListGet,
+);
 
 router.get(api.get.explore, updatePostListPath, controller.postExploreGet);
 
-router.get(api.get.createPost, controller.postCreateGet);
+router.get(api.get.createPost, authenticate, controller.postCreateGet);
 
 router.get(
     `${api.get.postDetails}:id`,
@@ -27,6 +34,7 @@ router.get(
 
 router.get(
     `${api.get.editPost}:id`,
+    authPostOwnerAndAdmin,
     useSchema(postIdSchema),
     controller.postEditGet,
     throwPostNotFoundError,
@@ -34,6 +42,7 @@ router.get(
 
 router.post(
     api.post.createPost,
+    authenticate,
     handleUpload,
     useSchema(createPostSchema),
     asyncHanlder(controller.postCreatePost),
@@ -41,6 +50,7 @@ router.post(
 
 router.put(
     `${api.put.editPost}:id`,
+    authPostOwnerAndAdmin,
     handleUpload,
     useSchema({ ...postIdSchema, ...createPostSchema }),
     asyncHanlder(controller.postEditPut),
@@ -49,6 +59,7 @@ router.put(
 
 router.delete(
     `${api.delete.deletePost}:id`,
+    authPostOwnerAndAdmin,
     useSchema(postIdSchema),
     asyncHanlder(controller.postDeleteDelete),
     throwPostNotFoundError,

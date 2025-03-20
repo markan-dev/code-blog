@@ -1,6 +1,6 @@
 import { validationResult } from "express-validator";
 import { checkSchema } from "express-validator";
-import { HttpError } from "../error.js";
+import HttpError from "../http-error.js";
 
 function createErrorMessage(errors) {
     return errors

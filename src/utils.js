@@ -13,15 +13,6 @@ export function sendResponse(res, statusCode, json) {
     }
 }
 
-export function addPathInfo(req, res, next) {
-    res.locals.currentPath = req.originalUrl;
-    next();
-}
-
-export function createPublicFilePath(file) {
-    return path.join("/", dirsConfig.uploads, file.filename);
-}
-
 export async function importDir(dir) {
     const dirContent = await readdir(dir);
     return await Promise.all(

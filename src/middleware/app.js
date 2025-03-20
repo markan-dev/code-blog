@@ -1,5 +1,5 @@
 import { sendResponse } from "../utils.js";
-import { HttpError } from "../error.js";
+import HttpError from "../http-error.js";
 
 function sendHttpError(res, err, render) {
     if (render) {
@@ -24,20 +24,15 @@ function handleError(err, res, render) {
     }
 }
 
+export function addPathInfo(req, res, next) {
+    res.locals.currentPath = req.originalUrl;
+    next();
+}
+
 export function notFound(_req, _res, next) {
     next(new HttpError(404, "Page not found."));
 }
 
 export function catchAll(err, req, res, _next) {
     handleError(err, res, req.method === "GET");
-}
-
-export function asyncHandler(handler) {
-    return (req, res, next) => {
-        try {
-            handler(req, res, next);
-        } catch (err) {
-            next(e);
-        }
-    };
 }

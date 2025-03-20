@@ -1,3 +1,10 @@
+import path from "path";
+import dirsConfig from "../config/dirs.js";
+
+function createPublicFilePath(file) {
+    return path.join("/", dirsConfig.uploads, file.filename);
+}
+
 export const createPostSchema = {
     title: {
         in: ["body"],
@@ -16,6 +23,7 @@ export const createPostSchema = {
                 if (!icon) {
                     throw new Error("Icon is required");
                 }
+                req.body.iconPath = createPublicFilePath(icon);
                 return true;
             },
         },

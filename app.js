@@ -10,11 +10,11 @@ import multer from "multer";
 import passport from "passport";
 import path from "path";
 import serveFavicon from "serve-favicon";
-import { HttpError } from "./src/error.js";
+import HttpError from "./src/http-error.js";
 import { Strategy as LocalStrategy } from "passport-local";
-import { addPathInfo, importDir } from "./src/utils.js";
+import { importDir } from "./src/utils.js";
 import { attachSessionLocals } from "./src/session.js";
-import { catchAll, notFound } from "./src/middleware/index.js";
+import { catchAll, notFound, addPathInfo } from "./src/middleware/app.js";
 import { compare } from "bcrypt";
 import { readFileSync } from "fs";
 import * as User from "./src/models/user.js";
@@ -107,8 +107,8 @@ app.use(attachSessionLocals);
 
 importDir(routesDir).then((routes) => {
     routes.forEach((r) => app.use(r.default));
-    app.use("*", catchAll);
     app.all("*", notFound);
+    app.use("*", catchAll);
     https
         .createServer(sslOptions, app)
         .listen(config.server.port, config.server.host, () => {

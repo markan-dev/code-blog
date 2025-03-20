@@ -1,4 +1,5 @@
 import { createStore } from "./create-store.js";
+import { filterObject } from "../object.js";
 
 class jsonDB {
     #store;
@@ -34,21 +35,13 @@ class jsonDB {
 function select(fieldNames, table) {
     return fieldNames.includes("*")
         ? table
-        : table.map((r) => filterObj(r, fieldNames));
+        : table.map((r) => filterObject(r, fieldNames));
 }
 
 function createTable(rawTable) {
     return Object.entries(rawTable)
         .filter(([_, r]) => r)
         .map(([id, f]) => ({ ...f, id: parseInt(id) }));
-}
-
-function filterObj(obj, keys) {
-    return Object.fromEntries(
-        keys
-            .map((e) => [e, null])
-            .concat(Object.entries(obj).filter(([k, _]) => keys.includes(k))),
-    );
 }
 
 class Select {
@@ -103,11 +96,7 @@ class SelectFrom {
         return this.fetch_all().next().value;
     }
 
-    where(queryFilter) {
-        const predicate = (r) =>
-            Object.entries(queryFilter).every(
-                ([fieldName, value]) => r[fieldName] === value,
-            );
+    where(predicate) {
         return new SelectFromWhere(this.#fieldNames, this.#rows, predicate);
     }
 }

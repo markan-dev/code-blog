@@ -1,4 +1,4 @@
-export class HttpError extends Error {
+export default class HttpError extends Error {
     constructor(statusCode, message, isPostError) {
         super(message ?? "Unknown Error");
         this.statusCode = statusCode ?? 500;

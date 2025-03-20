@@ -7,7 +7,7 @@
         "dev": "nodemon"
     },
     "keywords": [],
-    "author": "Marek Kandulski",
+    "author": "supersas",
     "license": "MIT",
     "type": "module",
     "dependencies": {

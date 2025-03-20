@@ -5,8 +5,8 @@
 }
 
 .alert {
-    animation-duration: 500ms;
-    animation-delay: 2000ms;
+    animation-duration: 300ms;
+    animation-delay: 5000ms;
 }
 
 .content-mask {

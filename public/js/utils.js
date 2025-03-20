@@ -23,7 +23,7 @@ export function onSubmit(form, callback) {
             body: new FormData(form),
         })
             .then(callback)
-            .catch(console.error);
+            .catch((err) => createAlert(`Error: ${err.message}`, "danger"));
     });
 }
 
