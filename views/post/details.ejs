@@ -6,18 +6,20 @@
     <p><%= content %></p>
     <h4>Author: <%= username ?? "unknown" %></h4>
     <a class="btn btn-secondary px-3" href="<%= session.postListPath ?? api.get.explore %>">Back</a>
-    <a class="btn btn-primary mx-1 px-3" href="/post/edit/<%= id %>">Edit</a>
-    <button type="button" class="btn btn-danger px-3" data-bs-toggle="modal" data-bs-target="#delete-confirmation">
-        Delete
-    </button>
+    <% if(renderEditButtons) { %>
+        <a class="btn btn-primary mx-1 px-3" href="/post/edit/<%= id %>">Edit</a>
+        <button type="button" class="btn btn-danger px-3" data-bs-toggle="modal" data-bs-target="#delete-confirmation">
+            Delete
+        </button>
+        <%- include("../partials/modal", {
+            id: "delete-confirmation",
+            title: "Delete confirmation",
+            body: "This action cannot be undone.",
+            cancelBtnValue: "Cancel",
+            confirmBtnValue: "Delete",
+        })%>
+    <% } %>
 </article>
-<%- include("../partials/modal", {
-    id: "delete-confirmation",
-    title: "Delete confirmation",
-    body: "This action cannot be undone.",
-    cancelBtnValue: "Cancel",
-    confirmBtnValue: "Delete",
-})%>
 <script type="module">
 import { createAlert, displayErrorAlert } from "/js/utils.js"
 

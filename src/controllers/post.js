@@ -1,5 +1,6 @@
 import { sendResponse } from "../utils.js";
 import * as Post from "../models/post.js";
+import { canEditPost } from "../middleware/post.js";
 
 export function postListGet(req, res) {
     res.render("post/list", {
@@ -23,7 +24,8 @@ export function postCreateGet(_req, res) {
 export function postDetailsGet(req, res, next) {
     const post = Post.findOne({ id: req.params.id });
     if (post) {
-        res.render("post/details", post);
+        const renderEditButtons = canEditPost(req);
+        res.render("post/details", { ...post, renderEditButtons });
     } else {
         next();
     }

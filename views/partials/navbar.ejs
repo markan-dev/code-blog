@@ -32,19 +32,20 @@ import { createAlert, displayErrorAlert } from "/js/utils.js";
 
 Array.from(document.getElementsByTagName("a"))
     .filter((a) => new URL(a.href).pathname === "<%= api.post.logOut %>")
-    .forEach((a) =>
-        a.addEventListener("click", (e) => {
-            e.preventDefault();
-            fetch("<%= api.post.logOut %>", { method: "post" })
-                .then((res) => {
-                    if (res.status === 200) {
-                        createAlert("Logged out", "success");
-                        window.location.href = "<%= api.get.explore %>";
-                    } else {
-                        displayErrorAlert(res);
-                    }
-                })
-                .catch(console.error);
-        }),
-    );
+    .forEach((a) => a.addEventListener("click", onClick));
+
+function onClick(e) {
+    e.preventDefault();
+    fetch("<%= api.post.logOut %>", { method: "post" })
+        .then((res) => {
+            if (res.status === 200) {
+                createAlert("Logged out", "success");
+                window.location.reload();
+            } else {
+                displayErrorAlert(res);
+            }
+        })
+        .catch(console.error);
+}
+
 </script>

@@ -9,6 +9,10 @@ const postUploads = upload.fields([
     { name: "images", maxCount: fileUploadConfig.postImageLimit },
 ]);
 
+export function canEditPost(req) {
+    return req.user?.id === req.params.id || req.user?.permissionLevel > 1;
+}
+
 export function updatePostListPath(req, _res, next) {
     updateSessionLocals(req, { postListPath: req.originalUrl });
     next();
@@ -20,8 +24,7 @@ export function throwPostNotFoundError(req, _res, next) {
 }
 
 export function authPostOwnerAndAdmin(req, res, next) {
-    const predicate = (u) => u.id === req.params.id || u.permissionLevel > 1;
-    authorizeIf(predicate)(req, res, next);
+    authorizeIf(() => canEditPost(req))(req, res, next);
 }
 
 export function handleUpload(req, res, next) {

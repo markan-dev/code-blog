@@ -43,7 +43,11 @@ form.addEventListener("submit", () => toggleServerErrorIndicators(false));
 onSubmit(form, (res) => {
     if (res.status === 200) {
         createAlert("Logged in", "success");
-        window.location.href = "<%= api.get.postList %>";
+        if(window.location.pathname === "<%= api.get.logIn %>") {
+            window.location.href = "<%= api.get.postList %>";
+        } else {
+            window.location.reload();
+        }
     } else {
         form.classList.remove("was-validated");
         toggleServerErrorIndicators(true);

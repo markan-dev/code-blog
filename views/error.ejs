@@ -2,9 +2,11 @@
 <%- contentFor("title") %>
 <%= message %>
 <%- contentFor("body") %>
-<div class="text-center mt-5">
+<div class="text-center mt-3">
     <a class="btn btn-primary me-1 px-3" href="<%= api.get.explore %>">See other posts</a>
+    <% if(session.isAuthenticated) { %>
     <a class="btn btn-primary px-3" href="<%= api.get.createPost %>">Create post</a>
+    <% } %>
 </div>
 <% } else { %>
 <%- contentFor("title") %>

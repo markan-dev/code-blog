@@ -14,7 +14,11 @@
         import { createAlert } from "/js/utils.js"
 
         createAlert(
-            `You haven't created any posts yet. Start sharing your thoughts and ideas by <a href="<%= api.get.createPost %>">creating a new post</a>.`,
+            <% if(session.isAuthenticated) { %>
+            `You haven't created any posts yet. Start sharing your thoughts and ideas by <a href="<%= api.get.createPost %>">creating a new post</a>.`
+            <% } else { %>
+            `There are no posts to display. <a href="<%= api.get.createPost %>">Log in</a> to create a post.`
+            <% } %>,
             "info",
             true,
         );

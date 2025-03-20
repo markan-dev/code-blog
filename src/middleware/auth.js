@@ -3,9 +3,12 @@ import HttpError from "../http-error.js";
 export const authenticate = authorizeIf(() => true);
 
 export function authorizeIf(predicate) {
-    return (req, _res, next) => {
+    return (req, res, next) => {
         if (!req.isAuthenticated()) {
-            next(new HttpError(401, "Authorization required."));
+            res.render("user/log-in", {
+                disableDefaultTitle: true,
+                disableNavbar: true,
+            });
         } else if (!predicate(req.user)) {
             return next(new HttpError(403, "Access denied."));
         } else {
