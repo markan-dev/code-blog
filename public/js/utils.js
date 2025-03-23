@@ -1,5 +1,20 @@
 const alertContainer = document.getElementById("alert-container");
 
+export function logError(err) {
+    createAlert(`Error: ${err.message}`, "danger");
+}
+
+export function onRedirect(path, callback) {
+    Array.from(document.getElementsByTagName("a"))
+        .filter((a) => new URL(a.href).pathname === path)
+        .forEach((a) =>
+            a.addEventListener("click", (e) => {
+                e.preventDefault();
+                callback();
+            }),
+        );
+}
+
 export function createAlert(innerHTML, colorVariant, persistent) {
     const node = document.createElement("div");
     node.classList.add("alert", "text-center", `alert-${colorVariant}`);
@@ -23,7 +38,7 @@ export function onSubmit(form, callback) {
             body: new FormData(form),
         })
             .then(callback)
-            .catch((err) => createAlert(`Error: ${err.message}`, "danger"));
+            .catch(logError);
     });
 }
 

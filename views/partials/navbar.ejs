@@ -28,14 +28,14 @@ const navLinks = {
     </div>
 </nav>
 <script type="module">
-import { createAlert, displayErrorAlert } from "/js/utils.js";
+import {
+    createAlert,
+    displayErrorAlert,
+    onRedirect,
+    logError,
+} from "/js/utils.js";
 
-Array.from(document.getElementsByTagName("a"))
-    .filter((a) => new URL(a.href).pathname === "<%= api.post.logOut %>")
-    .forEach((a) => a.addEventListener("click", onClick));
-
-function onClick(e) {
-    e.preventDefault();
+onRedirect("<%= api.post.logOut %>", () => {
     fetch("<%= api.post.logOut %>", { method: "post" })
         .then((res) => {
             if (res.status === 200) {
@@ -45,7 +45,6 @@ function onClick(e) {
                 displayErrorAlert(res);
             }
         })
-        .catch(console.error);
-}
-
+        .catch(logError);
+});
 </script>
