@@ -9,7 +9,7 @@
         </div>
         <div class="col mb-3">
             <label class="form-label" for="icon">Icon</label>
-            <input class="form-control bg-dark-subtle" required type="file" name="icon" id="icon">
+            <input class="form-control bg-dark-subtle" <%= typeof optionalIcon === "undefined" ? "required" : "" %> type="file" name="icon" id="icon">
             <div class="invalid-feedback">
                 Please provide a valid icon.
             </div>

@@ -5,7 +5,7 @@ function createPublicFilePath(file) {
     return path.join("/", dirsConfig.uploads, file.filename);
 }
 
-export const createPostSchema = {
+export const postSchema = {
     title: {
         in: ["body"],
         trim: true,
@@ -14,18 +14,6 @@ export const createPostSchema = {
         isLength: {
             options: { max: 20 },
             errorMessage: "Title can be at most 20 characters long",
-        },
-    },
-    icon: {
-        custom: {
-            options: (_, { req }) => {
-                const icon = req.files.icon?.[0];
-                if (!icon) {
-                    throw new Error("Icon is required");
-                }
-                req.body.iconPath = createPublicFilePath(icon);
-                return true;
-            },
         },
     },
     content: {
@@ -38,11 +26,39 @@ export const createPostSchema = {
     },
 };
 
+export const requiredIconSchema = {
+    icon: {
+        custom: {
+            options: (_, { req }) => {
+                const icon = req.files.icon?.[0];
+                if (!icon) {
+                    throw new Error("Icon is required");
+                }
+                req.body.iconPath = createPublicFilePath(icon);
+                return true;
+            },
+        },
+    },
+};
+
+export const optionalIconSchema = {
+    icon: {
+        custom: {
+            options: (_, { req }) => {
+                const icon = req.files.icon?.[0];
+                if (icon) {
+                    req.body.iconPath = createPublicFilePath(icon);
+                }
+                return true;
+            },
+        },
+    },
+};
+
 export const postIdSchema = {
     id: {
         in: ["params"],
-        isInt: true,
+        isInt: { errorMessage: "Invalid post ID" },
         toInt: true,
-        errorMessage: "Invalid post ID",
     },
 };

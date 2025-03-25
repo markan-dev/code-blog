@@ -35,7 +35,7 @@ class jsonDB {
 function select(fieldNames, table) {
     return fieldNames.includes("*")
         ? table
-        : table.map((r) => filterObject(r, fieldNames));
+        : table.map((r) => filterObject(r, fieldNames, true));
 }
 
 function createTable(rawTable) {

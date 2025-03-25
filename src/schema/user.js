@@ -27,7 +27,7 @@ export const registerUserSchema = {
         matches: {
             errorMessage:
                 "Username can only contain letters, numbers, and underscores",
-            options: /\w+/,
+            options: /^\w+$/,
         },
     },
     password: {

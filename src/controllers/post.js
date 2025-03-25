@@ -1,6 +1,8 @@
 import { sendResponse } from "../utils.js";
 import * as Post from "../models/post.js";
-import { canEditPost } from "../middleware/post.js";
+import * as Comment from "../models/comment.js";
+import { isPostOwner } from "../middleware/post.js";
+import { isAdmin } from "../middleware/auth.js";
 
 export function postListGet(req, res) {
     res.render("post/list", {
@@ -22,10 +24,15 @@ export function postCreateGet(_req, res) {
 }
 
 export function postDetailsGet(req, res, next) {
-    const post = Post.findOne({ id: req.params.id });
+    const id = req.params.id;
+    const post = Post.findOne({ id });
     if (post) {
-        const renderEditButtons = canEditPost(req);
-        res.render("post/details", { ...post, renderEditButtons });
+        res.render("post/details", {
+            ...post,
+            isPostOwner: isPostOwner(req.user, id),
+            isAdmin: isAdmin(req.user),
+            comments: Comment.find({ postId: id }),
+        });
     } else {
         next();
     }
@@ -60,8 +67,10 @@ export async function postEditPut(req, res, next) {
 }
 
 export async function postDeleteDelete(req, res, next) {
-    const { affectedRows } = await Post.deleteById(req.params.id);
+    const id = req.params.id;
+    const { affectedRows } = await Post.deleteById(id);
     if (affectedRows > 0) {
+        await Comment.deleteIf({ postId: id });
         sendResponse(res, 204);
     } else {
         next();

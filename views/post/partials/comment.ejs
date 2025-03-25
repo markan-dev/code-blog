@@ -1,0 +1,10 @@
+<div class="d-flex align-items-center justify-content-between px-3">
+    <div>
+        <p><%= content %></p>
+        <em>~ <%= username ?? "unknown" %></em>
+    </div>
+    <% if(isAdmin) { %>
+        <button class="btn delete-comment-btn btn-primary px-3" id="<%= id %>">Delete</button>
+    <% } %>
+</div>
+<hr>

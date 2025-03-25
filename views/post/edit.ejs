@@ -4,6 +4,7 @@ Editing post <%= title %>
 <%- include("./partials/form", {
     action: `${api.put.editPost}${id}?_method=PUT`,
     submitBtnValue: "Save",
+    optionalIcon: true,
 }) %>
 <script type="module">
 import { onSubmit, createAlert, displayErrorAlert } from "/js/utils.js"

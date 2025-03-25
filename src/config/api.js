@@ -12,6 +12,7 @@ export const apiConfig = {
     },
     post: {
         logOut: "/log_out",
+        addComment: "/comment",
         createPost: "/post",
         logIn: "/log_in",
         register: "/register",
@@ -21,6 +22,7 @@ export const apiConfig = {
     },
     delete: {
         deletePost: "/post/",
+        deleteComment: "/comment/",
     },
 };
 

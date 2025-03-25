@@ -1,12 +1,12 @@
 <%- contentFor("title") %>
 <%= title %>
 <%- contentFor("body") %>
-<article class="p-0 mb-5">
-    <img src="<%= iconPath %>" alt="">
-    <p><%= content %></p>
-    <h4>Author: <%= username ?? "unknown" %></h4>
+<article class="p-0 mb-5 text-center">
+    <img class="mw-100" src="<%= iconPath %>" alt="">
+    <h4 class="my-4">Author: <%= username ?? "unknown" %></h4>
+    <p class="mb-5"><%= content %></p>
     <a class="btn btn-secondary px-3" href="<%= session.postListPath ?? api.get.explore %>">Back</a>
-    <% if(renderEditButtons) { %>
+    <% if(isPostOwner || isAdmin) { %>
         <a class="btn btn-primary mx-1 px-3" href="/post/edit/<%= id %>">Edit</a>
         <button type="button" class="btn btn-danger px-3" data-bs-toggle="modal" data-bs-target="#delete-confirmation">
             Delete
@@ -20,22 +20,78 @@
         })%>
     <% } %>
 </article>
+<section>
+<h4 class="text-center">Comments</h4>
+<hr>
+<% for(const comment of comments) { %>
+    <%- include("./partials/comment", comment) %>
+<% }; if(session.isAuthenticated) { %>
+    <form class="mb-3 px-3" id="add-comment-form" novalidate action="<%= api.post.addComment %>" method="POST" enctype="multipart/form-data">
+        <label class="form-label" for="text">Add a comment</label>
+        <div class="d-flex align-items-center">
+            <input type="hidden" name="postId" value=<%= id %>>
+            <textarea rows="1" class="form-control px-2 bg-dark-subtle me-2" required name="content"></textarea>
+            <div class="invalid-feedback">
+                Please provide a content.
+            </div>
+            <button class="btn btn-primary px-3" type="submit">Add</button>
+        </div>
+    </form>
+<% } %>
+</section>
 <script type="module">
-import { createAlert, displayErrorAlert } from "/js/utils.js"
+<% if (session.isAuthenticated) { %>
+import { createAlert, displayErrorAlert, onSubmit } from "/js/utils.js"
+
+onSubmit(document.getElementById("add-comment-form"), (res) => {
+    if (res.status === 201) {
+        createAlert("Added comment", "success");
+        window.location.reload();
+    } else {
+        displayErrorAlert(res);
+    }
+});
 
 document.getElementById("modal-confirm-btn").addEventListener("click", () => {
     fetch("<%= `${api.delete.deletePost}${id}` %>?_method=DELETE", {
         method: "post"
     })
-        .then(onDelete)
+        .then((res) => {
+            if (res.status === 204) {
+                createAlert("Post deleted", "success");
+                window.location.href = "<%= api.get.postList %>";
+            } else {
+                displayErrorAlert(res);
+            }
+        })
 });
+<% } else { %>
+    import { createAlert } from "/js/utils.js"
 
-function onDelete(res) {
-    if (res.status === 204) {
-        createAlert("Post deleted", "success");
-        window.location.href = "<%= api.get.postList %>";
-    } else {
-        displayErrorAlert(res);
-    }
-};
+    createAlert(
+        `<a href="<%= api.get.logIn %>">Log in</a> to add a comment to this post.`,
+        "info",
+        true,
+    );
+<% } %>
 </script>
+<% if(isPostOwner) { %>
+<script type="module">
+import { createAlert, displayErrorAlert } from "/js/utils.js"
+
+Array.from(document.getElementsByClassName("delete-comment-btn")).forEach((b) =>
+    b.addEventListener("click", function () {
+        fetch(`<%= api.delete.deleteComment %>${this.id}?_method=DELETE`, {
+            method: "post",
+        }).then((res) => {
+            if (res.status === 204) {
+                createAlert("Comment deleted", "success");
+                window.location.reload();
+            } else {
+                displayErrorAlert(res);
+            }
+        });
+    }),
+);
+</script>
+<% } %>

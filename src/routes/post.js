@@ -1,7 +1,12 @@
 import { Router } from "express";
 import api from "../config/api.js";
 import { useSchema } from "../schema/index.js";
-import { createPostSchema, postIdSchema } from "../schema/post.js";
+import {
+    postSchema,
+    postIdSchema,
+    requiredIconSchema,
+    optionalIconSchema,
+} from "../schema/post.js";
 import asyncHanlder from "express-async-handler";
 import * as controller from "../controllers/post.js";
 import {
@@ -44,7 +49,7 @@ router.post(
     api.post.createPost,
     authenticate,
     handleUpload,
-    useSchema(createPostSchema),
+    useSchema({ ...postSchema, ...requiredIconSchema }),
     asyncHanlder(controller.postCreatePost),
 );
 
@@ -52,7 +57,7 @@ router.put(
     `${api.put.editPost}:id`,
     authPostOwnerAndAdmin,
     handleUpload,
-    useSchema({ ...postIdSchema, ...createPostSchema }),
+    useSchema({ ...postIdSchema, ...postSchema, ...optionalIconSchema }),
     asyncHanlder(controller.postEditPut),
     throwPostNotFoundError,
 );

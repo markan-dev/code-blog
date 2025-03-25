@@ -2,6 +2,10 @@ import HttpError from "../http-error.js";
 
 export const authenticate = authorizeIf(() => true);
 
+export function isAdmin(user) {
+    return user?.permissionLevel > 1;
+}
+
 export function authorizeIf(predicate) {
     return (req, res, next) => {
         if (!req.isAuthenticated()) {
@@ -15,6 +19,10 @@ export function authorizeIf(predicate) {
             next();
         }
     };
+}
+
+export function authAdmin(req, res, next) {
+    authorizeIf(() => isAdmin(req.user))(req, res, next);
 }
 
 export function requireNoAuth(req, _res, next) {

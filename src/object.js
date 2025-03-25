@@ -1,8 +1,9 @@
-export function filterObject(obj, keys) {
+export function filterObject(obj, keys, fillwithNulls) {
+    const allFields = fillwithNulls ? keys.map((e) => [e, null]) : [];
     return Object.fromEntries(
-        keys
-            .map((e) => [e, null])
-            .concat(Object.entries(obj).filter(([k, _]) => keys.includes(k))),
+        allFields.concat(
+            Object.entries(obj).filter(([k, _]) => keys.includes(k)),
+        ),
     );
 }
 
