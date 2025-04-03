@@ -19,12 +19,17 @@
             "username": "example_user3",
             "password": "$2b$10$7ScVL8mu0DtQMsBCSAQRE.A1oTJthqFbJZIqfQb2uQMEQtmI7ljuS",
             "permissionLevel": 1
+        },
+        {
+            "username": "marek",
+            "password": "$2b$10$F0jhWANRoq36Qa9u4kbpluBif1ySEUa5bbiHu80BI9jOIt6h3v7PC",
+            "permissionLevel": 1
         }
     ],
     "posts": [
         {
             "title": "Zed",
-            "content": "Zed. The editor for what's next.\r\n\r\nZed is a next-generation code editor designed for\r\nhigh-performance collaboration with humans and AI.",
+            "content": "nie",
             "iconPath": "/uploads/75bb06338aa14e509f9fd7b1e6cdc7e5",
             "authorId": 1
         },
@@ -87,7 +92,8 @@
             "content": "GitHub Copilot Free in Visual Studio\r\nNo trial. No credit card required.\r\nJust your GitHub account.",
             "iconPath": "/uploads/f24da2a7166ef2ba74a4f62fa81e3e15",
             "authorId": 3
-        }
+        },
+        null
     ],
     "comments": [
         {
@@ -104,6 +110,16 @@
             "postId": 9,
             "content": "Używam go na codzień",
             "authorId": 3
+        },
+        {
+            "postId": 0,
+            "content": "ok",
+            "authorId": 1
+        },
+        {
+            "postId": 0,
+            "content": "siemano",
+            "authorId": 1
         }
     ]
 }

@@ -18,19 +18,18 @@ router.get(api.get.register, requireNoAuth, controller.userRegisterGet);
 
 router.post(
     api.post.logIn,
-    requireNoAuth,
     upload.none(),
-    passport.authenticate("local"),
-    controller.userLoginPost,
     useSchema(loginUserSchema),
+    requireNoAuth,
+    passport.authenticate("local"),
     controller.userLoginPost,
 );
 
 router.post(
     api.post.register,
-    requireNoAuth,
     upload.none(),
     useSchema(registerUserSchema),
+    requireNoAuth,
     asyncHanlder(controller.userRegisterPost),
 );
 

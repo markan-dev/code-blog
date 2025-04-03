@@ -39,33 +39,33 @@ router.get(
 
 router.get(
     `${api.get.editPost}:id`,
-    authPostOwnerAndAdmin,
     useSchema(postIdSchema),
+    authPostOwnerAndAdmin,
     controller.postEditGet,
     throwPostNotFoundError,
 );
 
 router.post(
     api.post.createPost,
-    authenticate,
     handleUpload,
     useSchema({ ...postSchema, ...requiredIconSchema }),
+    authenticate,
     asyncHanlder(controller.postCreatePost),
 );
 
 router.put(
     `${api.put.editPost}:id`,
-    authPostOwnerAndAdmin,
     handleUpload,
     useSchema({ ...postIdSchema, ...postSchema, ...optionalIconSchema }),
+    authPostOwnerAndAdmin,
     asyncHanlder(controller.postEditPut),
     throwPostNotFoundError,
 );
 
 router.delete(
     `${api.delete.deletePost}:id`,
-    authPostOwnerAndAdmin,
     useSchema(postIdSchema),
+    authPostOwnerAndAdmin,
     asyncHanlder(controller.postDeleteDelete),
     throwPostNotFoundError,
 );

@@ -11,16 +11,16 @@ const router = Router();
 
 router.post(
     api.post.addComment,
-    authenticate,
     upload.none(),
     useSchema(addCommentSchema),
+    authenticate,
     asyncHandler(controller.commentAddPost),
 );
 
 router.delete(
     `${api.delete.deleteComment}:id`,
-    authAdmin,
     useSchema(commentIdSchema),
+    authAdmin,
     asyncHandler(controller.commentDeletePost),
 );
 
