@@ -5,7 +5,7 @@ It utilizes JSON as a database.
 
 # Running
 
-Currently, there is no production version; you have to use `dev` option:
+For development, use:
 
 `npm install`
 `npm run dev`
