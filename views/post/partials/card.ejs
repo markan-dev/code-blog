@@ -3,7 +3,7 @@
         <img src="<%= iconPath %>" alt="" class="rounded-start ratio-1x1">
         <div class="card-body my-auto ms-2">
             <h5 class="card-title"><%= title %></h5>
-            <p class="card-text">Author: <%= username ?? "unknown" %></p>
+            <p class="card-text">Author: <%= typeof username !== "undefined" ? username : "unknown" %></p>
         </div>
     </div>
 </a>
