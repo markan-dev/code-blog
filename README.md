@@ -11,7 +11,7 @@ It utilizes `JSON` as a database.
 
 ## Running
 
-1. Install needed packages
+1. Install needed packages:
 
 ```bash
 npm install
@@ -19,13 +19,13 @@ npm install
 
 2. Create `.env` file e.g. from [.env.example](.env.example) and fill all the fields.
 
-3. Create certificates, e.g. in `certs` directory (you can customize it in the `.env` file).
+3. Create certificates, e.g. in `certs` directory (you can customize it in the `.env` file):
 
 ```bash
 req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365
 ```
 
-4. Start a server
+4. Start a server.
 
 For production, use:
 
