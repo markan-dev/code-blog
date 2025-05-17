@@ -17,13 +17,15 @@ It utilizes `JSON` as a database.
 npm install
 ```
 
-2. Create `.env` file e.g. from [.env.example](.env.example) and fill all the fields.
+2. Create `.env` file, see [.env.example](.env.example).
 
-3. Create certificates, e.g. in `certs` directory (you can customize it in the `.env` file):
+3. Create certificates, e.g. in `certs` directory:
 
 ```bash
 req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365
 ```
+
+> **Note**: You can change certs directory in your `.env` file
 
 4. Start a server.
 
