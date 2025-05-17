@@ -25,7 +25,7 @@ npm install
 req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365
 ```
 
-> **Note**: You can change certs directory in your `.env` file
+> **Note** You can change certs directory in your `.env` file
 
 4. Start a server.
 
