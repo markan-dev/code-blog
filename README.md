@@ -2,28 +2,43 @@
 
 ## Overview
 
-This is a blog about code editors written in Node js.
-It utilizes JSON as a database.
+This is a blog app about code editors written in `Node.js`.
+It utilizes `JSON` as a database.
+
+## Prerequisites
+
+- [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
 
 ## Running
 
+1. Install needed packages
+
+```bash
+npm install
+```
+
+2. Create `.env` file e.g. from [.env.example](.env.example) and fill all the fields.
+
+3. Create certificates, e.g. in `certs` directory (you can customize it in the `.env` file).
+
+```bash
+req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365
+```
+
+4. Start a server
+
+For production, use:
+
+```bash
+npm start
+```
+
 For development, use:
 
-`npm install`
-`npm run dev`
-
-## .ENV file
-
-You have to create `.env` file e.g. from .env.example, and fill all the fields.
-
-## Certificates
-
-You must create certificates, e.g., in ./certs directory (you can customize it in the .env file).
-
-In openssl:
-
-`openssl req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365`
+```bash
+npm run dev
+```
 
 ## License
 
-This project is licensed under the MIT License. Please see `LICENSE` file for details.
+This project is licensed under the `MIT` License. See the [LICENSE](LICENSE) file for details.
