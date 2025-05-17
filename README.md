@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a blog app about code editors written in `Node.js`.
+**code-blog** is a blog app about code editors written in `Node.js`.
 It utilizes `JSON` as a database.
 
 ## Prerequisites
