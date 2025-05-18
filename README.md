@@ -3,7 +3,23 @@
 ## Overview
 
 **code-blog** is a blog app about code editors written in `Node.js`.
-It utilizes `JSON` as a database.
+
+It uses a custom [wrapper](src/json/db.js) to a query `.json` file like an `SQL` database:
+
+```JavaScript
+function matchObject(obj, filter) {
+    return Object.entries(filter).every(
+        ([fieldName, value]) => obj[fieldName] === value,
+    );
+}
+
+const allComments = connect
+    .select("*")
+    .from("comments")
+    .leftJoin("users", "authorId")
+    .where((r) => matchObject(r, filter))
+    .fetch_all();
+```
 
 ## Prerequisites
 
