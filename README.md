@@ -33,7 +33,7 @@ const allComments = connect
 npm install
 ```
 
-2. Create a `.env` file, see the [.env.example](.env.example).
+2. Create a `.env` file (see the [.env.example](.env.example)).
 
 3. Create certificates, e.g. in the `certs` directory:
 
