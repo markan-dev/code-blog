@@ -33,15 +33,15 @@ const allComments = connect
 npm install
 ```
 
-2. Create `.env` file, see [.env.example](.env.example).
+2. Create a `.env` file, see the [.env.example](.env.example).
 
-3. Create certificates, e.g. in `certs` directory:
+3. Create certificates, e.g. in the `certs` directory:
 
 ```bash
 req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365
 ```
 
-> **Note** You can change certs directory in your `.env` file
+> **Note** You can change the certs directory in the `.env` file
 
 4. Start a server.
 
