@@ -1,14 +1,14 @@
 {
     "name": "code-blog",
     "version": "1.0.0",
-    "description": "",
+    "description": "code-blog is a blog about code editors",
     "main": "app.js",
     "scripts": {
         "dev": "nodemon",
         "start": "node app.js"
     },
     "keywords": [],
-    "author": "supersas",
+    "author": "Marek Kandulski",
     "license": "MIT",
     "type": "module",
     "dependencies": {
