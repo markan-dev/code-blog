@@ -45,13 +45,13 @@ req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365
 
 4. Start a server.
 
-### Production
+**For production**:
 
 ```bash
 npm start
 ```
 
-### Development
+**For development**:
 
 ```bash
 npm run dev
