@@ -15,7 +15,7 @@ export async function commentAddPost(req, res, next) {
 
 export async function commentDeletePost(req, res) {
     const id = req.params.id;
-    const { affectedRows } = await Comment.deleteif({ id });
+    const { affectedRows } = await Comment.deleteIf({ id });
     if (affectedRows > 0) {
         sendResponse(res, 204);
     } else {
