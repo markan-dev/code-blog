@@ -38,7 +38,8 @@ npm install
 3. Create certificates, e.g. in the `certs` directory:
 
 ```bash
-req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365
+mkdir certs
+openssl req -nodes -new -x509 -keyout certs/server.key -out certs/server.cert -days 365
 ```
 
 > **Note** You can change the certs directory in the `.env` file
