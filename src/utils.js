@@ -1,5 +1,4 @@
 import path from "path";
-import dirsConfig from "./config/dirs.js";
 import { readdir } from "fs/promises";
 
 const jsFileRegExp = /\.c|m?js$/;
