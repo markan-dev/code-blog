@@ -21,6 +21,8 @@ const allComments = connect
     .fetch_all();
 ```
 
+![showcase](examples/showcase.gif)
+
 ## Prerequisites
 
 - [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
