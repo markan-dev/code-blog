@@ -1,8 +1,8 @@
 # Code Blog
 
-## Overview
-
 ![showcase](examples/showcase.gif)
+
+## Overview
 
 **Code Blog** is a blog about code editors written in `Node.js`.
 
