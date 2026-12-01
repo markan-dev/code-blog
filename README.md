@@ -8,7 +8,7 @@
 
 It uses a custom [wrapper](src/json/db.js) to a query `.json` file like an `SQL` database:
 
-```JavaScript
+```js
 function matchObject(obj, filter) {
     return Object.entries(filter).every(
         ([fieldName, value]) => obj[fieldName] === value,
